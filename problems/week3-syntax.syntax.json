@@ -1,0 +1,62 @@
+{
+  "id": "week3-syntax",
+  "title": "Week 3: Getting Started",
+  "exercises": [
+    {
+      "id": "print-hello",
+      "title": "Print Statement",
+      "description": "Fill in the blank to print 'Hello, World!'.",
+      "type": "fill-blank",
+      "code": "_____(\"Hello, World!\")",
+      "blanks": [
+        { "id": 0, "position": 0, "length": 5, "answer": "print", "placeholder": "_____" }
+      ],
+      "hints": ["This is the built-in function for displaying output"]
+    },
+    {
+      "id": "string-quotes",
+      "title": "String Quotes",
+      "description": "Fill in the blanks to create a string.",
+      "type": "fill-blank",
+      "code": "message = _____Hello_____\nprint(message)",
+      "blanks": [
+        { "id": 0, "position": 10, "length": 5, "answer": "\"", "placeholder": "_____" },
+        { "id": 1, "position": 20, "length": 5, "answer": "\"", "placeholder": "_____" }
+      ],
+      "hints": ["Strings in Python are enclosed in quotation marks"]
+    },
+    {
+      "id": "integer-type",
+      "title": "Integer Value",
+      "description": "Fill in the blank with a whole number.",
+      "type": "fill-blank",
+      "code": "age = _____\nprint(age)",
+      "blanks": [
+        { "id": 0, "position": 6, "length": 5, "answer": "25", "placeholder": "_____" }
+      ],
+      "hints": ["Integers are whole numbers without decimal points"]
+    },
+    {
+      "id": "float-type",
+      "title": "Float Value",
+      "description": "Fill in the blank to create a decimal number.",
+      "type": "fill-blank",
+      "code": "price = _____\nprint(price)",
+      "blanks": [
+        { "id": 0, "position": 8, "length": 5, "answer": "9.99", "placeholder": "_____" }
+      ],
+      "hints": ["Floats are numbers with a decimal point"]
+    },
+    {
+      "id": "string-concat",
+      "title": "String Concatenation",
+      "description": "Fill in the blank to join two strings.",
+      "type": "fill-blank",
+      "code": "first = \"Hello\"\nsecond = \"World\"\nprint(first _____ second)",
+      "blanks": [
+        { "id": 0, "position": 43, "length": 5, "answer": "+", "placeholder": "_____" }
+      ],
+      "hints": ["Use the same operator you would use for addition"]
+    }
+  ]
+}

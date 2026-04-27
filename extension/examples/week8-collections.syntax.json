@@ -1,0 +1,97 @@
+{
+  "id": "week8-collections-syntax",
+  "title": "Week 8: Working with Collections Syntax",
+  "exercises": [
+    {
+      "id": "create-list",
+      "title": "Create a List",
+      "description": "Complete the code to create a list of numbers.",
+      "code": "numbers = _____ 1, 2, 3, 4, 5 _____",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 10,
+          "length": 5,
+          "answer": "[",
+          "placeholder": "_____"
+        },
+        {
+          "id": 2,
+          "position": 28,
+          "length": 5,
+          "answer": "]",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Lists use square brackets"]
+    },
+    {
+      "id": "list-index",
+      "title": "Access List Element",
+      "description": "Complete the code to get the first element of the list.",
+      "code": "colors = ['red', 'green', 'blue']\nfirst = colors[_____]",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 47,
+          "length": 5,
+          "answer": "0",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["List indices start at 0, not 1"]
+    },
+    {
+      "id": "list-append",
+      "title": "Add to List",
+      "description": "Complete the code to add 'orange' to the list.",
+      "code": "fruits = ['apple', 'banana']\nfruits._____('orange')",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 36,
+          "length": 5,
+          "answer": "append",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use append() to add an item to the end of a list"]
+    },
+    {
+      "id": "fix-index-error",
+      "title": "Fix Index Error",
+      "description": "This code will cause an error. Fix the index.",
+      "code": "items = ['a', 'b', 'c']\nlast = items[3]",
+      "errors": [
+        {
+          "line": 2,
+          "column": 14,
+          "message": "Index 3 is out of range for a list of length 3 (valid: 0, 1, 2)",
+          "fix": "items = ['a', 'b', 'c']\nlast = items[2]"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["A list with 3 items has indices 0, 1, and 2"]
+    },
+    {
+      "id": "list-length",
+      "title": "Get List Length",
+      "description": "Complete the code to get the number of items in the list.",
+      "code": "names = ['Alice', 'Bob', 'Carol']\ncount = _____(names)",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 42,
+          "length": 5,
+          "answer": "len",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use len() to get the length of a list"]
+    }
+  ]
+}

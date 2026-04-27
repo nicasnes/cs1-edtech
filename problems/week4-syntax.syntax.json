@@ -1,0 +1,61 @@
+{
+  "id": "week4-syntax",
+  "title": "Week 4: Variables & Expressions",
+  "exercises": [
+    {
+      "id": "variable-assign",
+      "title": "Variable Assignment",
+      "description": "Fill in the blank to assign 42 to a variable named 'answer'.",
+      "type": "fill-blank",
+      "code": "_____ = 42\nprint(answer)",
+      "blanks": [
+        { "id": 0, "position": 0, "length": 5, "answer": "answer", "placeholder": "_____" }
+      ],
+      "hints": ["The variable name should match what is being printed"]
+    },
+    {
+      "id": "update-variable",
+      "title": "Update Variable",
+      "description": "Fill in the blank to add 1 to x.",
+      "type": "fill-blank",
+      "code": "x = 5\nx = x _____ 1\nprint(x)",
+      "blanks": [
+        { "id": 0, "position": 12, "length": 5, "answer": "+", "placeholder": "_____" }
+      ],
+      "hints": ["We want to increase x by 1"]
+    },
+    {
+      "id": "integer-division",
+      "title": "Integer Division",
+      "description": "Fill in the blank with the operator for integer division.",
+      "type": "fill-blank",
+      "code": "result = 7 _____ 2\nprint(result)",
+      "blanks": [
+        { "id": 0, "position": 11, "length": 5, "answer": "//", "placeholder": "_____" }
+      ],
+      "hints": ["This operator divides and rounds down to a whole number"]
+    },
+    {
+      "id": "modulo",
+      "title": "Remainder Operator",
+      "description": "Fill in the blank to get the remainder when dividing 7 by 3.",
+      "type": "fill-blank",
+      "code": "remainder = 7 _____ 3\nprint(remainder)",
+      "blanks": [
+        { "id": 0, "position": 14, "length": 5, "answer": "%", "placeholder": "_____" }
+      ],
+      "hints": ["This operator is called modulo"]
+    },
+    {
+      "id": "input-function",
+      "title": "User Input",
+      "description": "Fill in the blank to get input from the user.",
+      "type": "fill-blank",
+      "code": "name = _____(\"Enter your name: \")\nprint(\"Hello, \" + name)",
+      "blanks": [
+        { "id": 0, "position": 7, "length": 5, "answer": "input", "placeholder": "_____" }
+      ],
+      "hints": ["This function reads a line of text from the user"]
+    }
+  ]
+}

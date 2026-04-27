@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 2: My First Image Program - CS1</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="../../index.html">Home</a>
+    <a href="../index.html">Assignments</a>
+    <a href="../../docs/index.html">SDK Docs</a>
+    <a href="../../instructor-guide.html">Instructor Guide</a>
+  </nav>
+
+  <h1>Project 2: My First Image Program</h1>
+
+  <p class="meta"><strong>Assigned:</strong> Week 5 | <strong>Due:</strong> Week 8 | <strong>Points:</strong> 100</p>
+
+  <h2>Overview</h2>
+  <p>
+    Welcome to your first coding assignment! In this project, you will write Python functions that
+    load, explore, and transform digital images. You'll learn how computers represent images as
+    grids of colored pixels, and you'll write your first image filters.
+  </p>
+  <p>
+    This project is designed to be completed over several weeks. Start early and work through each
+    part in order, as later parts build on concepts from earlier ones.
+  </p>
+
+  <h2>Digital Representation of Images</h2>
+  <p>
+    Any image you see on your computer screen consists of tiny square dots known as pixels. On many screens,
+    individual pixels are too small to see with the naked eye, but if you look very closely, you may be able
+    to discern the pattern in which pixels are arranged.
+  </p>
+  <p>
+    Pixels are arranged in a grid and each pixel has x and y coordinates that identify its position. All
+    coordinates are non-negative integers and the top-left corner has the coordinates (0, 0). The x-coordinate
+    increases as you move right and the y-coordinate increases as you move down.
+  </p>
+  <pre>
+        x ->
+      0   1   2   3
+    +---+---+---+---+
+  0 |   |   |   |   |
+y   +---+---+---+---+
+v 1 |   | P |   |   |   P is at position (1, 1)
+    +---+---+---+---+
+  2 |   |   |   |   |
+    +---+---+---+---+</pre>
+  <p>
+    Line number 0 consists of pixels (0, 0), (1, 0), (2, 0), (3, 0). Line number 1 consists of pixels
+    (0, 1), (1, 1), (2, 1), (3, 1), and so on.
+  </p>
+
+  <h3>Color Representation</h3>
+  <p>
+    Every pixel has a color represented using three primary colors: red, green, and blue. To set the color
+    of a pixel, you specify how much of each primary color to use. Each color channel has an integer
+    intensity between 0 and 255 (inclusive).
+  </p>
+  <table>
+    <tr><th>Color</th><th>Red</th><th>Green</th><th>Blue</th></tr>
+    <tr><td>Black</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td style="color: #fff; background-color: #000;">White</td><td>255</td><td>255</td><td>255</td></tr>
+    <tr><td style="color: #ff0000;">Pure Red</td><td>255</td><td>0</td><td>0</td></tr>
+    <tr><td style="color: #00aa00;">Pure Green</td><td>0</td><td>255</td><td>0</td></tr>
+    <tr><td style="color: #0000ff;">Pure Blue</td><td>0</td><td>0</td><td>255</td></tr>
+    <tr><td style="color: #cccc00;">Yellow</td><td>255</td><td>255</td><td>0</td></tr>
+    <tr><td style="color: #00cccc;">Cyan</td><td>0</td><td>255</td><td>255</td></tr>
+    <tr><td style="color: #cc00cc;">Magenta</td><td>255</td><td>0</td><td>255</td></tr>
+    <tr><td style="color: #808080;">Gray</td><td>128</td><td>128</td><td>128</td></tr>
+  </table>
+
+  <h2>Learning Objectives</h2>
+  <p>
+    Media computation arises consistently in the literature as a practice which improves
+    student engagement, self-efficacy, and major retention (Porter & Simon, 2013; Salguero et al., 2020).
+    Rich et al. (2004) designed an extremely high-retention course targeted at women in computer science
+    by focusing on media computation. Other literature suggests that creativity in CS1 can increase both
+    self-efficacy and student motivation (Sharmin, 2022; Santana & Bittencourt, 2018).
+  </p>
+  <p>
+    Research suggests that reducing cognitive load can improve student motivation, particularly
+    self-efficacy (Feldon et al., 2019). Yadav et al. (2021) found that self-efficacy was the only
+    significant predictor of performance in a CS1 course.
+  </p>
+
+  <ul>
+    <li>Load images and display them using the cs1 library</li>
+    <li>Access and modify individual pixels by their coordinates</li>
+    <li>Use for loops to process every pixel in an image</li>
+    <li>Apply arithmetic operations to transform pixel colors</li>
+    <li>Use conditional statements to create selective filters</li>
+    <li>Organize code into reusable functions</li>
+  </ul>
+
+  <h2>Getting Started</h2>
+  <ol>
+    <li>Install the CS1 Assistant extension in VS Code (if not already installed)</li>
+    <li>Create a new Python file for your project: <code>project2.py</code></li>
+    <li>Import the cs1 library at the top of your file:
+      <pre><code>from cs1 import Image, SampleImage</code></pre>
+    </li>
+    <li>Open the CS1 Assistant Panel to view your image output:
+      <ul>
+        <li>Navigate to View → Command Palette (or press Ctrl+Shift+P / Cmd+Shift+P)</li>
+        <li>Type "CS1 Assistant: Focus On CS1 Assistant View"</li>
+        <li>Press Enter</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>The Image Class</h2>
+  <p>The cs1 library provides an Image class for loading and manipulating images:</p>
+  <pre><code># Load a sample image from the gallery
+img = Image.sample(SampleImage.BEACH)
+img = Image.sample(SampleImage.CAT)
+img = Image.sample(SampleImage.CITY)
+
+# Access image dimensions
+print(img.width)   # Width in pixels
+print(img.height)  # Height in pixels
+
+# Get a pixel at position (x, y)
+pixel = img.get_pixel(x, y)
+
+# Read color values from a pixel
+r = pixel.get_red()    # 0-255
+g = pixel.get_green()  # 0-255
+b = pixel.get_blue()   # 0-255
+
+# Or get all three at once
+r, g, b = pixel.get_rgb()
+
+# Set color values on a pixel
+pixel.set_red(new_value)
+pixel.set_green(new_value)
+pixel.set_blue(new_value)
+
+# Or set all three at once
+pixel.set_rgb(red, green, blue)
+
+# Display the image in VS Code
+img.show()
+img.show("My Title")  # With a custom title
+
+# Create a copy of an image (preserves the original)
+new_img = img.copy()
+
+# Save an image to a file
+img.save("output.png")</code></pre>
+
+  <h2>Iterating Over Pixels</h2>
+  <p>
+    You can loop through every pixel in an image using a simple <code>for</code> loop:
+  </p>
+  <pre><code># Process every pixel in the image
+for pixel in img:
+    r, g, b = pixel.get_rgb()
+    # ... do something with the pixel ...</code></pre>
+  <p>
+    This loop visits every pixel in the image, one at a time, from left to right and top to bottom.
+    Inside the loop, you can read the pixel's color, modify it, or both.
+  </p>
+
+  <h2>Required Functions</h2>
+  <p>
+    You must implement the following functions. Each function should be in your submission file
+    with the exact name and parameters shown. All filter functions should return a <strong>new
+    image</strong> rather than modifying the input image directly.
+  </p>
+  <table>
+    <tr><th>Function</th><th>Points</th><th>Description</th></tr>
+    <tr><td><code>get_image_info(img)</code></td><td>10</td><td>Returns a string with image dimensions</td></tr>
+    <tr><td><code>get_pixel_info(img, x, y)</code></td><td>10</td><td>Returns a string with pixel RGB values</td></tr>
+    <tr><td><code>add_border(img)</code></td><td>15</td><td>Returns image with a red border</td></tr>
+    <tr><td><code>grayscale(img)</code></td><td>15</td><td>Returns grayscale version of image</td></tr>
+    <tr><td><code>remove_red(img)</code></td><td>10</td><td>Returns image with red channel removed</td></tr>
+    <tr><td><code>adjust_brightness(img, amount)</code></td><td>10</td><td>Returns image with adjusted brightness</td></tr>
+    <tr><td><code>threshold(img, cutoff)</code></td><td>10</td><td>Returns black and white image</td></tr>
+    <tr><td><code>posterize(img, levels)</code></td><td>10</td><td>Returns posterized image</td></tr>
+    <tr><td><code>invert(img)</code></td><td>10</td><td>Returns image with inverted colors</td></tr>
+  </table>
+
+  <hr>
+
+  <h2>Part 1: Image Information (20 points)</h2>
+  <p>
+    These functions help you explore images and understand their properties.
+  </p>
+
+  <h3>get_image_info (10 points)</h3>
+  <pre><code>def get_image_info(img):
+    """Return a string describing the image dimensions.
+
+    Args:
+        img: The image to describe
+
+    Returns:
+        A string in the format: "WxH pixels, N total"
+        where W is width, H is height, and N is total pixel count
+
+    Example:
+        >>> img = Image.sample(SampleImage.CAT)
+        >>> get_image_info(img)
+        '1024x676 pixels, 692224 total'
+    """
+    pass</code></pre>
+
+  <h3>get_pixel_info (10 points)</h3>
+  <pre><code>def get_pixel_info(img, x, y):
+    """Return a string describing the color of a specific pixel.
+
+    Args:
+        img: The image to examine
+        x: The x-coordinate of the pixel
+        y: The y-coordinate of the pixel
+
+    Returns:
+        A string in the format: "R=r, G=g, B=b"
+        where r, g, b are the color values
+
+    Example:
+        >>> img = Image.sample(SampleImage.CAT)
+        >>> get_pixel_info(img, 0, 0)
+        'R=140, G=130, B=129'
+    """
+    pass</code></pre>
+
+  <hr>
+
+  <h2>Part 2: Working with Pixel Coordinates (15 points)</h2>
+  <p>
+    This function requires you to access pixels by their (x, y) coordinates using loops.
+  </p>
+
+  <h3>add_border (15 points)</h3>
+  <pre><code>def add_border(img):
+    """Add a 1-pixel red border around the image.
+
+    The border consists of:
+    - The entire top row (y = 0)
+    - The entire bottom row (y = height - 1)
+    - The entire left column (x = 0)
+    - The entire right column (x = width - 1)
+
+    All border pixels should be set to red (255, 0, 0).
+
+    Args:
+        img: The image to add a border to
+
+    Returns:
+        A new image with a red border (original is unchanged)
+    """
+    pass</code></pre>
+
+  <hr>
+
+  <h2>Part 3: Your First Filter - Grayscale (15 points)</h2>
+  <p>
+    A <strong>filter</strong> is a transformation that modifies every pixel in an image according
+    to some rule. Your first filter will convert a color image to grayscale.
+  </p>
+  <p>
+    A grayscale pixel has equal amounts of red, green, and blue. To convert a color pixel to
+    grayscale, calculate the <strong>average</strong> of its RGB values and set all three
+    channels to that average. Use integer division (<code>//</code>) since pixel values must
+    be whole numbers.
+  </p>
+
+  <h3>grayscale (15 points)</h3>
+  <pre><code>def grayscale(img):
+    """Convert an image to grayscale.
+
+    For each pixel, calculate the average of R, G, B (using integer
+    division) and set all three channels to that average.
+
+    Args:
+        img: The image to convert
+
+    Returns:
+        A new grayscale image (original is unchanged)
+    """
+    pass</code></pre>
+
+  <hr>
+
+  <h2>Part 4: Color Channel Filters (20 points)</h2>
+  <p>
+    These filters manipulate individual color channels.
+  </p>
+
+  <h3>remove_red (10 points)</h3>
+  <pre><code>def remove_red(img):
+    """Remove all red from an image.
+
+    Set the red channel of every pixel to 0, keeping green and blue unchanged.
+
+    Args:
+        img: The image to modify
+
+    Returns:
+        A new image with no red (original is unchanged)
+    """
+    pass</code></pre>
+
+  <h3>adjust_brightness (10 points)</h3>
+  <pre><code>def adjust_brightness(img, amount):
+    """Adjust the brightness of an image.
+
+    Add 'amount' to each color channel of every pixel.
+    Positive values make the image brighter, negative values make it darker.
+
+    Important: Pixel values must stay in the range 0-255.
+    Values that would go below 0 should become 0.
+    Values that would go above 255 should become 255.
+
+    Args:
+        img: The image to modify
+        amount: How much to adjust (-255 to 255)
+
+    Returns:
+        A new image with adjusted brightness (original is unchanged)
+    """
+    pass</code></pre>
+
+  <hr>
+
+  <h2>Part 5: Conditional Filters (20 points)</h2>
+  <p>
+    These filters use <code>if</code> statements inside the loop to apply different
+    transformations based on the pixel's current color.
+  </p>
+
+  <h3>threshold (10 points)</h3>
+  <pre><code>def threshold(img, cutoff):
+    """Convert image to pure black and white based on brightness.
+
+    For each pixel:
+    1. Calculate brightness as the average of R, G, B
+    2. If brightness > cutoff, make the pixel white (255, 255, 255)
+    3. Otherwise, make the pixel black (0, 0, 0)
+
+    Args:
+        img: The image to convert
+        cutoff: Brightness threshold (0-255)
+
+    Returns:
+        A new black and white image (original is unchanged)
+    """
+    pass</code></pre>
+
+  <h3>posterize (10 points)</h3>
+  <pre><code>def posterize(img, levels):
+    """Reduce the number of colors in an image.
+
+    For each color channel, round the value down to the nearest
+    multiple of (256 // levels).
+
+    For example, with levels=4:
+    - step = 256 // 4 = 64
+    - A value of 100 becomes (100 // 64) * 64 = 64
+    - A value of 200 becomes (200 // 64) * 64 = 192
+
+    Args:
+        img: The image to posterize
+        levels: Number of levels per channel (2-256)
+
+    Returns:
+        A new posterized image (original is unchanged)
+    """
+    pass</code></pre>
+
+  <hr>
+
+  <h2>Part 6: Invert Filter (10 points)</h2>
+  <p>
+    This filter creates a "negative" of the image by inverting all colors.
+  </p>
+
+  <h3>invert (10 points)</h3>
+  <pre><code>def invert(img):
+    """Invert all colors in an image.
+
+    For each pixel, subtract each color value from 255.
+    For example, (100, 150, 200) becomes (155, 105, 55).
+
+    Args:
+        img: The image to invert
+
+    Returns:
+        A new inverted image (original is unchanged)
+    """
+    pass</code></pre>
+
+  <hr>
+
+  <h2>Testing Your Code</h2>
+  <p>
+    Test each function as you write it. Don't wait until the end to test everything at once.
+  </p>
+  <pre><code>from cs1 import Image, SampleImage
+
+# Load a sample image
+img = Image.sample(SampleImage.BEACH)
+img.show("Original")
+
+# Test your functions
+print(get_image_info(img))
+print(get_pixel_info(img, 0, 0))
+
+bordered = add_border(img)
+bordered.show("With Border")
+
+gray = grayscale(img)
+gray.show("Grayscale")
+
+# ... test other functions ...</code></pre>
+
+  <h2>Submission</h2>
+  <p>
+    Submit your Python file (<code>project2.py</code>) to Gradescope. Your file must contain
+    all required functions with the exact names shown above. The autograder will test your
+    functions with various input images.
+  </p>
+
+  <h2>Grading</h2>
+  <table>
+    <tr><th>Function</th><th>Points</th></tr>
+    <tr><td>get_image_info</td><td>10</td></tr>
+    <tr><td>get_pixel_info</td><td>10</td></tr>
+    <tr><td>add_border</td><td>15</td></tr>
+    <tr><td>grayscale</td><td>15</td></tr>
+    <tr><td>remove_red</td><td>10</td></tr>
+    <tr><td>adjust_brightness</td><td>10</td></tr>
+    <tr><td>threshold</td><td>10</td></tr>
+    <tr><td>posterize</td><td>10</td></tr>
+    <tr><td>invert</td><td>10</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr>
+  </table>
+
+  <h2>Tips for Success</h2>
+  <ul>
+    <li><strong>Start early!</strong> This project has many functions and takes time.</li>
+    <li><strong>Test incrementally.</strong> Write and test one function at a time.</li>
+    <li><strong>Use <code>img.copy()</code></strong> to preserve original images when creating filtered versions.</li>
+    <li><strong>Keep pixel values in range.</strong> All RGB values must be integers from 0 to 255.</li>
+    <li><strong>Use the iterator.</strong> For filters that process every pixel, use <code>for pixel in img:</code></li>
+    <li><strong>Read the docstrings carefully.</strong> They specify the exact behavior expected.</li>
+  </ul>
+
+  <h2>Looking Ahead</h2>
+  <p>
+    In Project 3, you'll learn more advanced image manipulation techniques using nested loops
+    to access pixels by their (x, y) coordinates. This will let you create filters that depend
+    on a pixel's position in the image. The simple iterator approach you learned here is great
+    for getting started, but understanding how to navigate the 2D pixel grid directly will give
+    you much more control.
+  </p>
+
+</body>
+</html>

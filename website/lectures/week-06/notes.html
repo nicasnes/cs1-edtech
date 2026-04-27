@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 6: Functions & Abstraction - CS1</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="../../index.html">Home</a>
+    <a href="../../assignments/index.html">Assignments</a>
+    <a href="../../docs/index.html">SDK Docs</a>
+    <a href="../../instructor-guide.html">Instructor Guide</a>
+  </nav>
+
+  <h1>Week 6: Functions & Abstraction</h1>
+  <p>Functions, abstraction, modular design</p>
+
+  <h2>Topics</h2>
+  <ul>
+    <li>What are functions and why do we use them</li>
+    <li>Defining functions with def and naming conventions</li>
+    <li>Parameters: passing data into functions</li>
+    <li>Return values: getting data out of functions</li>
+    <li>Local vs global scope and variable visibility</li>
+    <li>Calling functions and using return values</li>
+    <li>Functions calling other functions</li>
+    <li>Functions as values: passing functions as arguments to other functions</li>
+    <li>Abstraction: hiding complexity behind a simple interface</li>
+    <li>Using the cs1 library: load_image(), get_pixel(), set_pixel()</li>
+  </ul>
+
+  <h2>Peer Instruction Questions</h2>
+
+  <h3>Question 1: Return vs Print</h3>
+  <p>What is the output of the following code?</p>
+  <pre>def calculate(x):
+    print(x * 2)
+
+result = calculate(5)
+print(result)</pre>
+  <ol type="A">
+    <li>10 and then 10</li>
+    <li>10 and then None</li>
+    <li>None and then 10</li>
+    <li>Error: cannot assign print to a variable</li>
+  </ol>
+  <p>Answer: B</p>
+
+  <h3>Question 2: Function Scope</h3>
+  <p>What happens when this code runs?</p>
+  <pre>def change_value():
+    x = 10
+
+x = 5
+change_value()
+print(x)</pre>
+  <ol type="A">
+    <li>Prints 5</li>
+    <li>Prints 10</li>
+    <li>Error: x is not defined</li>
+    <li>Error: cannot redefine x</li>
+  </ol>
+  <p>Answer: A</p>
+
+  <h2>Active Learning Activity</h2>
+
+  <h3>Function Decomposition Exercise</h3>
+  <p>
+    Students write three functions: one that converts Celsius to Fahrenheit, one that converts Fahrenheit to Celsius, and one that checks if water would freeze at a given temperature (in Celsius). They then write a main function that uses all three.
+  </p>
+  <p>
+    <strong>Example:</strong> Given 0°C, the program should report that it converts to 32°F and that water would freeze.
+  </p>
+  <p>
+    Discuss how breaking the problem into functions makes the code easier to test and reuse.
+  </p>
+
+  <h2>Practice</h2>
+  <ul>
+    <li><a href="../../problems/week6-functions.syntax.json">Syntax Exercises</a></li>
+    <li><a href="../../problems/week6-functions.parsons.json">Parsons Problems</a></li>
+  </ul>
+
+</body>
+</html>

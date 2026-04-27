@@ -1,0 +1,61 @@
+{
+  "id": "week9-syntax",
+  "title": "Week 9: Image Manipulation",
+  "exercises": [
+    {
+      "id": "import-cs1",
+      "title": "Import cs1 Library",
+      "description": "Fill in the blank to import the Image class.",
+      "type": "fill-blank",
+      "code": "from cs1 _____ Image, SampleImage",
+      "blanks": [
+        { "id": 0, "position": 9, "length": 5, "answer": "import", "placeholder": "_____" }
+      ],
+      "hints": ["This keyword brings in code from another module"]
+    },
+    {
+      "id": "load-sample",
+      "title": "Load Sample Image",
+      "description": "Fill in the blank to load a sample image.",
+      "type": "fill-blank",
+      "code": "from cs1 import Image, SampleImage\nimg = Image._____(SampleImage.BEACH)",
+      "blanks": [
+        { "id": 0, "position": 46, "length": 5, "answer": "sample", "placeholder": "_____" }
+      ],
+      "hints": ["This method loads a built-in sample image"]
+    },
+    {
+      "id": "get-pixel",
+      "title": "Get Pixel",
+      "description": "Fill in the blank to get a pixel at position (10, 20).",
+      "type": "fill-blank",
+      "code": "pixel = img._____(10, 20)",
+      "blanks": [
+        { "id": 0, "position": 12, "length": 5, "answer": "get_pixel", "placeholder": "_____" }
+      ],
+      "hints": ["This method retrieves a pixel at given coordinates"]
+    },
+    {
+      "id": "get-red",
+      "title": "Get Red Value",
+      "description": "Fill in the blank to get the red color value.",
+      "type": "fill-blank",
+      "code": "pixel = img.get_pixel(0, 0)\nred = pixel._____()",
+      "blanks": [
+        { "id": 0, "position": 39, "length": 5, "answer": "get_red", "placeholder": "_____" }
+      ],
+      "hints": ["This method returns the red component (0-255)"]
+    },
+    {
+      "id": "set-red",
+      "title": "Set Red Value",
+      "description": "Fill in the blank to set the red value to 0.",
+      "type": "fill-blank",
+      "code": "pixel = img.get_pixel(0, 0)\npixel._____(0)",
+      "blanks": [
+        { "id": 0, "position": 34, "length": 5, "answer": "set_red", "placeholder": "_____" }
+      ],
+      "hints": ["This method sets the red component"]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 11: OOP Advanced - CS1</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="../../index.html">Home</a>
+    <a href="../../assignments/index.html">Assignments</a>
+    <a href="../../docs/index.html">SDK Docs</a>
+    <a href="../../instructor-guide.html">Instructor Guide</a>
+  </nav>
+
+  <h1>Week 11: OOP Advanced</h1>
+  <p>Static members, setters and getters, inheritance</p>
+
+  <h2>Topics</h2>
+  <ul>
+    <li>Class variables vs instance variables</li>
+    <li>Static methods and when to use them</li>
+    <li>Properties: getters and setters with @property</li>
+    <li>Data validation in setters</li>
+    <li>Introduction to inheritance: extending existing classes</li>
+    <li>The super() function and calling parent methods</li>
+    <li>Method overriding: customizing inherited behavior</li>
+    <li>Composition vs inheritance: "has-a" vs "is-a" relationships</li>
+    <li>Connecting OOP to the cs1 library's Image class</li>
+    <li>Java constructors and the "this" keyword (comparing to Python's __init__ and self)</li>
+    <li>Java inheritance syntax: extends, @Override, and super</li>
+  </ul>
+
+  <h2>Peer Instruction Questions</h2>
+
+  <h3>Question 1: Inheritance</h3>
+  <p>Given this code, what does <code>c.speak()</code> print?</p>
+  <pre>class Animal:
+    def speak(self):
+        return "Some sound"
+
+class Cat(Animal):
+    def speak(self):
+        return "Meow"
+
+c = Cat()</pre>
+  <ol type="A">
+    <li>"Some sound"</li>
+    <li>"Meow"</li>
+    <li>Both "Some sound" and "Meow"</li>
+    <li>Error: cannot override parent methods</li>
+  </ol>
+  <p>Answer: B</p>
+
+  <h3>Question 2: Static vs Instance Methods</h3>
+  <p>How should you call a static method named <code>calculate</code> in a class named <code>Math</code>?</p>
+  <ol type="A">
+    <li><code>Math.calculate()</code></li>
+    <li><code>self.calculate()</code></li>
+    <li><code>Math().calculate()</code></li>
+    <li><code>calculate(Math)</code></li>
+  </ol>
+  <p>Answer: A</p>
+
+  <h2>Active Learning Activity</h2>
+
+  <h3>Inheritance Hierarchy</h3>
+  <p>
+    Students create a simple inheritance hierarchy: a Vehicle base class with properties like speed and color, and two subclasses Car and Bicycle that add their own specific properties (like number_of_doors for Car or number_of_gears for Bicycle).
+  </p>
+  <p>
+    Implement a method in Vehicle that both subclasses inherit, and a method in each subclass that is unique to that type. Discuss when to use inheritance versus composition.
+  </p>
+
+  <h2>Practice</h2>
+  <ul>
+    <li><a href="../../problems/week11-oop-advanced.syntax.json">Syntax Exercises</a></li>
+    <li><a href="../../problems/week11-oop-advanced.parsons.json">Parsons Problems</a></li>
+  </ul>
+
+  <h2>Assignment</h2>
+  <p><a href="../../assignments/project-3-media-2/index.html">Project 3</a> due.</p>
+
+</body>
+</html>

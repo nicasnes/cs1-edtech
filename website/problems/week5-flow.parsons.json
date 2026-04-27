@@ -1,0 +1,73 @@
+{
+  "id": "week5-flow",
+  "title": "Week 5: Flow Control",
+  "problems": [
+    {
+      "id": "simple-if",
+      "title": "Simple If Statement",
+      "description": "Arrange the code to print 'Positive' if x is greater than 0.",
+      "codeLines": [
+        { "code": "x = 5", "indent": 0 },
+        { "code": "if x > 0:", "indent": 0 },
+        { "code": "print('Positive')", "indent": 1 },
+        { "code": "if x < 0:", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "if-else",
+      "title": "If-Else Statement",
+      "description": "Arrange the code to check if a number is even or odd.",
+      "codeLines": [
+        { "code": "num = 7", "indent": 0 },
+        { "code": "if num % 2 == 0:", "indent": 0 },
+        { "code": "print('Even')", "indent": 1 },
+        { "code": "else:", "indent": 0 },
+        { "code": "print('Odd')", "indent": 1 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "for-range",
+      "title": "For Loop with Range",
+      "description": "Arrange the code to print numbers 0 through 4.",
+      "codeLines": [
+        { "code": "for i in range(5):", "indent": 0 },
+        { "code": "print(i)", "indent": 1 },
+        { "code": "for i in range(1, 5):", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1],
+      "shuffle": true
+    },
+    {
+      "id": "sum-numbers",
+      "title": "Sum Numbers",
+      "description": "Arrange the code to calculate the sum of numbers 1 to 5.",
+      "codeLines": [
+        { "code": "total = 0", "indent": 0 },
+        { "code": "for i in range(1, 6):", "indent": 0 },
+        { "code": "total += i", "indent": 1 },
+        { "code": "print(total)", "indent": 0 },
+        { "code": "total = i", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "while-countdown",
+      "title": "While Loop Countdown",
+      "description": "Arrange the code to count down from 3 to 1.",
+      "codeLines": [
+        { "code": "count = 3", "indent": 0 },
+        { "code": "while count > 0:", "indent": 0 },
+        { "code": "print(count)", "indent": 1 },
+        { "code": "count -= 1", "indent": 1 },
+        { "code": "count += 1", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "week7-quality-syntax",
+  "title": "Week 7: Code Quality Syntax",
+  "exercises": [
+    {
+      "id": "docstring",
+      "title": "Function Docstring",
+      "description": "Complete the docstring for this function.",
+      "code": "def add(a, b):\n    _____\"\"\"Returns the sum of a and b.\"\"\"_____\n    return a + b",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 19,
+          "length": 5,
+          "answer": "",
+          "placeholder": "_____"
+        },
+        {
+          "id": 2,
+          "position": 58,
+          "length": 5,
+          "answer": "",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Docstrings go right after the function definition, in triple quotes"]
+    },
+    {
+      "id": "fix-naming-convention",
+      "title": "Fix Variable Name",
+      "description": "Fix the variable name to follow Python naming conventions (snake_case).",
+      "code": "userName = 'Alice'",
+      "errors": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Python uses snake_case for variable names, not camelCase",
+          "fix": "user_name = 'Alice'"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Python style uses underscores between words, all lowercase"]
+    },
+    {
+      "id": "meaningful-name",
+      "title": "Meaningful Name",
+      "description": "Replace the unclear variable name with something meaningful.",
+      "code": "x = 3.14159\narea = _____ * radius * radius",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 18,
+          "length": 5,
+          "answer": "pi",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["What does 3.14159 represent?"]
+    },
+    {
+      "id": "fix-long-line",
+      "title": "Fix Long Line",
+      "description": "This line is too long. Break it into multiple lines.",
+      "code": "result = some_function(argument_one, argument_two, argument_three, argument_four)",
+      "errors": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Line is too long, break it up for readability",
+          "fix": "result = some_function(\n    argument_one,\n    argument_two,\n    argument_three,\n    argument_four\n)"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Break long function calls across multiple lines"]
+    },
+    {
+      "id": "stub-function",
+      "title": "Function Stub",
+      "description": "Complete the stub for a function that will calculate area later.",
+      "code": "def calculate_area(width, height):\n    \"\"\"Calculate the area of a rectangle.\"\"\"\n    _____",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 75,
+          "length": 5,
+          "answer": "pass",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use 'pass' as a placeholder in empty function bodies"]
+    }
+  ]
+}

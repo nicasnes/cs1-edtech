@@ -1,0 +1,77 @@
+{
+  "id": "week12-larger-programs",
+  "title": "Week 12: Building Larger Programs",
+  "problems": [
+    {
+      "id": "import-module",
+      "title": "Importing Modules",
+      "description": "Arrange the code to import and use the math module.",
+      "codeLines": [
+        { "code": "import math", "indent": 0 },
+        { "code": "radius = 5", "indent": 0 },
+        { "code": "area = math.pi * radius ** 2", "indent": 0 },
+        { "code": "print(area)", "indent": 0 },
+        { "code": "from math import *", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "read-file",
+      "title": "Reading a File",
+      "description": "Arrange the code to read and print the contents of a file.",
+      "codeLines": [
+        { "code": "with open('data.txt', 'r') as file:", "indent": 0 },
+        { "code": "contents = file.read()", "indent": 1 },
+        { "code": "print(contents)", "indent": 0 },
+        { "code": "with open('data.txt', 'w') as file:", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "write-file",
+      "title": "Writing to a File",
+      "description": "Arrange the code to write text to a file.",
+      "codeLines": [
+        { "code": "message = 'Hello, File!'", "indent": 0 },
+        { "code": "with open('output.txt', 'w') as file:", "indent": 0 },
+        { "code": "file.write(message)", "indent": 1 },
+        { "code": "file.read()", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "function-composition",
+      "title": "Composing Functions",
+      "description": "Arrange the code to compose two functions together.",
+      "codeLines": [
+        { "code": "def double(x):", "indent": 0 },
+        { "code": "return x * 2", "indent": 1 },
+        { "code": "def square(x):", "indent": 0 },
+        { "code": "return x ** 2", "indent": 1 },
+        { "code": "result = square(double(3))", "indent": 0 },
+        { "code": "print(result)  # 36", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "main-function",
+      "title": "Top-Down Design with Main",
+      "description": "Arrange the code to use a main function as the program entry point.",
+      "codeLines": [
+        { "code": "def greet(name):", "indent": 0 },
+        { "code": "return f'Hello, {name}!'", "indent": 1 },
+        { "code": "def main():", "indent": 0 },
+        { "code": "message = greet('World')", "indent": 1 },
+        { "code": "print(message)", "indent": 1 },
+        { "code": "if __name__ == '__main__':", "indent": 0 },
+        { "code": "main()", "indent": 1 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5, 6],
+      "shuffle": true
+    }
+  ]
+}

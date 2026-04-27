@@ -1,0 +1,89 @@
+{
+  "id": "week13-exceptions-syntax",
+  "title": "Week 13: Errors & Exceptions Syntax",
+  "exercises": [
+    {
+      "id": "try-keyword",
+      "title": "Try Block",
+      "description": "Complete the try block to handle potential errors.",
+      "code": "_____:\n    x = int('abc')\nexcept ValueError:\n    print('Invalid conversion')",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 0,
+          "length": 5,
+          "answer": "try",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use 'try' to begin an exception handling block"]
+    },
+    {
+      "id": "except-syntax",
+      "title": "Except Clause",
+      "description": "Fix the except clause to properly catch TypeError.",
+      "code": "try:\n    result = '5' + 5\nexcept TypeError\n    print('Type mismatch')",
+      "errors": [
+        {
+          "line": 3,
+          "column": 16,
+          "message": "Missing colon after except clause",
+          "fix": "except TypeError:"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Except clauses need a colon at the end"]
+    },
+    {
+      "id": "finally-block",
+      "title": "Finally Block",
+      "description": "Complete the finally block that always executes.",
+      "code": "try:\n    f = open('test.txt')\nexcept:\n    print('Error')\n_____:\n    print('Done')",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 55,
+          "length": 5,
+          "answer": "finally",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use 'finally' for code that runs regardless of exceptions"]
+    },
+    {
+      "id": "raise-keyword",
+      "title": "Raising an Exception",
+      "description": "Complete the code to raise a ValueError.",
+      "code": "def validate(x):\n    if x < 0:\n        _____ ValueError('Must be positive')",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 45,
+          "length": 5,
+          "answer": "raise",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use 'raise' to throw an exception"]
+    },
+    {
+      "id": "exception-type",
+      "title": "Specific Exception Type",
+      "description": "Fix the exception type to catch KeyError instead of ValueError.",
+      "code": "my_dict = {'a': 1}\ntry:\n    value = my_dict['b']\nexcept ValueError:\n    print('Key not found')",
+      "errors": [
+        {
+          "line": 4,
+          "column": 8,
+          "message": "Wrong exception type - dictionary key errors are KeyError",
+          "fix": "except KeyError:"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Dictionary key lookup errors raise KeyError, not ValueError"]
+    }
+  ]
+}

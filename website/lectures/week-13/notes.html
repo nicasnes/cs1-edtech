@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 13: Errors & Exceptions - CS1</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="../../index.html">Home</a>
+    <a href="../../assignments/index.html">Assignments</a>
+    <a href="../../docs/index.html">SDK Docs</a>
+    <a href="../../instructor-guide.html">Instructor Guide</a>
+  </nav>
+
+  <h1>Week 13: Errors & Exceptions</h1>
+  <p>Error handling, try/catch, exception types</p>
+
+  <h2>Topics</h2>
+  <ul>
+    <li>Types of errors: syntax errors, runtime errors, logic errors</li>
+    <li>Reading Python tracebacks and error messages</li>
+    <li>Common exceptions: TypeError, ValueError, IndexError, KeyError</li>
+    <li>The try/except block: catching and handling exceptions</li>
+    <li>Multiple except clauses for different error types</li>
+    <li>The finally clause: cleanup that always runs</li>
+    <li>Raising exceptions with raise</li>
+    <li>When to catch vs when to let errors propagate</li>
+    <li>Defensive programming: validating inputs at boundaries</li>
+  </ul>
+
+  <h2>Peer Instruction Questions</h2>
+
+  <h3>Question 1: Exception Handling</h3>
+  <p>What gets printed when this code runs?</p>
+  <pre>try:
+    x = 10 / 0
+    print("Success")
+except ZeroDivisionError:
+    print("Error")
+finally:
+    print("Done")</pre>
+  <ol type="A">
+    <li>"Success" then "Done"</li>
+    <li>"Error" only</li>
+    <li>"Error" then "Done"</li>
+    <li>"Done" only</li>
+  </ol>
+  <p>Answer: C</p>
+
+  <h3>Question 2: Exception Types</h3>
+  <p>Which exception type is raised when you try to access a list element that does not exist?</p>
+  <ol type="A">
+    <li>ValueError</li>
+    <li>TypeError</li>
+    <li>IndexError</li>
+    <li>KeyError</li>
+  </ol>
+  <p>Answer: C</p>
+
+  <h2>Active Learning Activity</h2>
+
+  <h3>Robust Input Validation</h3>
+  <p>
+    Students write a function that asks the user for a number between 1 and 10. The function should keep asking until the user provides valid input, handling both ValueError (non-numeric input) and cases where the number is out of range.
+  </p>
+  <p>
+    Discuss when to catch exceptions versus when to prevent them with validation. Compare different error handling strategies.
+  </p>
+
+  <h2>Practice</h2>
+  <ul>
+    <li><a href="../../problems/week13-exceptions.syntax.json">Syntax Exercises</a></li>
+    <li><a href="../../problems/week13-exceptions.parsons.json">Parsons Problems</a></li>
+  </ul>
+
+</body>
+</html>

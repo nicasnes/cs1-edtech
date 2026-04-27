@@ -1,0 +1,71 @@
+{
+  "id": "week3-basics",
+  "title": "Week 3: Python Basics",
+  "problems": [
+    {
+      "id": "hello-world",
+      "title": "Hello World Program",
+      "description": "Arrange the code to print 'Hello, World!'",
+      "codeLines": [
+        { "code": "print('Hello, World!')", "indent": 0 },
+        { "code": "Print('Hello, World!')", "indent": 0, "distractor": true }
+      ],
+      "solution": [0],
+      "shuffle": true
+    },
+    {
+      "id": "simple-math",
+      "title": "Simple Calculation",
+      "description": "Arrange the code to calculate and print the sum of 10 and 5.",
+      "codeLines": [
+        { "code": "a = 10", "indent": 0 },
+        { "code": "b = 5", "indent": 0 },
+        { "code": "result = a + b", "indent": 0 },
+        { "code": "print(result)", "indent": 0 },
+        { "code": "result = a - b", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "string-concatenation",
+      "title": "Greeting Message",
+      "description": "Arrange the code to create and print a greeting by joining two strings.",
+      "codeLines": [
+        { "code": "first = 'Hello'", "indent": 0 },
+        { "code": "second = 'World'", "indent": 0 },
+        { "code": "message = first + ' ' + second", "indent": 0 },
+        { "code": "print(message)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "type-conversion",
+      "title": "Type Conversion",
+      "description": "Arrange the code to convert a string to an integer and add 10.",
+      "codeLines": [
+        { "code": "text = '25'", "indent": 0 },
+        { "code": "number = int(text)", "indent": 0 },
+        { "code": "result = number + 10", "indent": 0 },
+        { "code": "print(result)", "indent": 0 },
+        { "code": "number = str(text)", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "remainder-operator",
+      "title": "Check Even Number",
+      "description": "Arrange the code to calculate the remainder when dividing by 2.",
+      "codeLines": [
+        { "code": "num = 7", "indent": 0 },
+        { "code": "remainder = num % 2", "indent": 0 },
+        { "code": "print(remainder)", "indent": 0 },
+        { "code": "remainder = num / 2", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    }
+  ]
+}

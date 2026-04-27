@@ -1,0 +1,74 @@
+{
+  "id": "week4-parsons",
+  "title": "Week 4: Variables & Expressions",
+  "problems": [
+    {
+      "id": "swap-values",
+      "title": "Swap Two Values",
+      "description": "Arrange the code to swap the values of x and y.",
+      "codeLines": [
+        { "code": "x = 5", "indent": 0 },
+        { "code": "y = 10", "indent": 0 },
+        { "code": "temp = x", "indent": 0 },
+        { "code": "x = y", "indent": 0 },
+        { "code": "y = temp", "indent": 0 },
+        { "code": "print(x, y)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "celsius-fahrenheit",
+      "title": "Temperature Conversion",
+      "description": "Arrange the code to convert Celsius to Fahrenheit.",
+      "codeLines": [
+        { "code": "celsius = 20", "indent": 0 },
+        { "code": "fahrenheit = celsius * 9 / 5 + 32", "indent": 0 },
+        { "code": "print(fahrenheit)", "indent": 0 },
+        { "code": "fahrenheit = celsius + 32", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "user-greeting",
+      "title": "User Greeting",
+      "description": "Arrange the code to greet the user by name.",
+      "codeLines": [
+        { "code": "name = input(\"What is your name? \")", "indent": 0 },
+        { "code": "print(\"Hello, \" + name + \"!\")", "indent": 0 },
+        { "code": "print(\"Hello, \" + \"name\" + \"!\")", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1],
+      "shuffle": true
+    },
+    {
+      "id": "calculate-average",
+      "title": "Calculate Average",
+      "description": "Arrange the code to calculate the average of three numbers.",
+      "codeLines": [
+        { "code": "a = 10", "indent": 0 },
+        { "code": "b = 20", "indent": 0 },
+        { "code": "c = 30", "indent": 0 },
+        { "code": "average = (a + b + c) / 3", "indent": 0 },
+        { "code": "print(average)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "increment-counter",
+      "title": "Increment Counter",
+      "description": "Arrange the code to increment a counter three times.",
+      "codeLines": [
+        { "code": "count = 0", "indent": 0 },
+        { "code": "count = count + 1", "indent": 0 },
+        { "code": "count = count + 1", "indent": 0 },
+        { "code": "count = count + 1", "indent": 0 },
+        { "code": "print(count)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    }
+  ]
+}

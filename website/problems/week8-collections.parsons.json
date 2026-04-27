@@ -1,0 +1,75 @@
+{
+  "id": "week8-collections",
+  "title": "Week 8: Working with Collections",
+  "problems": [
+    {
+      "id": "iterate-list",
+      "title": "Iterate Over List",
+      "description": "Arrange the code to print each item in a list.",
+      "codeLines": [
+        { "code": "fruits = ['apple', 'banana', 'cherry']", "indent": 0 },
+        { "code": "for fruit in fruits:", "indent": 0 },
+        { "code": "print(fruit)", "indent": 1 },
+        { "code": "for i in range(fruits):", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "sum-list",
+      "title": "Sum List Elements",
+      "description": "Arrange the code to calculate the sum of all numbers in a list.",
+      "codeLines": [
+        { "code": "numbers = [10, 20, 30, 40]", "indent": 0 },
+        { "code": "total = 0", "indent": 0 },
+        { "code": "for num in numbers:", "indent": 0 },
+        { "code": "total += num", "indent": 1 },
+        { "code": "print(total)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "find-max",
+      "title": "Find Maximum",
+      "description": "Arrange the code to find the largest number in a list.",
+      "codeLines": [
+        { "code": "numbers = [3, 7, 2, 9, 4]", "indent": 0 },
+        { "code": "max_val = numbers[0]", "indent": 0 },
+        { "code": "for num in numbers:", "indent": 0 },
+        { "code": "if num > max_val:", "indent": 1 },
+        { "code": "max_val = num", "indent": 2 },
+        { "code": "print(max_val)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "build-list",
+      "title": "Build a List",
+      "description": "Arrange the code to build a list of squares.",
+      "codeLines": [
+        { "code": "squares = []", "indent": 0 },
+        { "code": "for i in range(1, 6):", "indent": 0 },
+        { "code": "squares.append(i * i)", "indent": 1 },
+        { "code": "print(squares)", "indent": 0 },
+        { "code": "squares.add(i * i)", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "nested-list-access",
+      "title": "Access Nested List",
+      "description": "Arrange the code to access an element in a 2D grid.",
+      "codeLines": [
+        { "code": "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]", "indent": 0 },
+        { "code": "row = grid[1]", "indent": 0 },
+        { "code": "value = row[2]", "indent": 0 },
+        { "code": "print(value)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    }
+  ]
+}

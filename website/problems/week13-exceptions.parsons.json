@@ -1,0 +1,79 @@
+{
+  "id": "week13-exceptions",
+  "title": "Week 13: Errors & Exceptions",
+  "problems": [
+    {
+      "id": "basic-try-except",
+      "title": "Basic Try-Except Block",
+      "description": "Arrange the code to handle a potential division by zero error.",
+      "codeLines": [
+        { "code": "try:", "indent": 0 },
+        { "code": "result = 10 / 0", "indent": 1 },
+        { "code": "except ZeroDivisionError:", "indent": 0 },
+        { "code": "print('Cannot divide by zero')", "indent": 1 },
+        { "code": "except:", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "multiple-except",
+      "title": "Multiple Exception Handlers",
+      "description": "Arrange the code to handle different types of exceptions.",
+      "codeLines": [
+        { "code": "try:", "indent": 0 },
+        { "code": "value = int(input('Enter number: '))", "indent": 1 },
+        { "code": "except ValueError:", "indent": 0 },
+        { "code": "print('Not a valid number')", "indent": 1 },
+        { "code": "except KeyboardInterrupt:", "indent": 0 },
+        { "code": "print('Input cancelled')", "indent": 1 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "try-except-finally",
+      "title": "Try-Except-Finally",
+      "description": "Arrange the code with a finally block that always executes.",
+      "codeLines": [
+        { "code": "try:", "indent": 0 },
+        { "code": "f = open('data.txt', 'r')", "indent": 1 },
+        { "code": "content = f.read()", "indent": 1 },
+        { "code": "except FileNotFoundError:", "indent": 0 },
+        { "code": "print('File not found')", "indent": 1 },
+        { "code": "finally:", "indent": 0 },
+        { "code": "print('Cleanup complete')", "indent": 1 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5, 6],
+      "shuffle": true
+    },
+    {
+      "id": "raise-exception",
+      "title": "Raising Exceptions",
+      "description": "Arrange the code to validate input and raise an exception if invalid.",
+      "codeLines": [
+        { "code": "def set_age(age):", "indent": 0 },
+        { "code": "if age < 0:", "indent": 1 },
+        { "code": "raise ValueError('Age cannot be negative')", "indent": 2 },
+        { "code": "return age", "indent": 1 },
+        { "code": "raise Exception('Age cannot be negative')", "indent": 2, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "catch-index-error",
+      "title": "Catching IndexError",
+      "description": "Arrange the code to safely access a list element.",
+      "codeLines": [
+        { "code": "numbers = [1, 2, 3]", "indent": 0 },
+        { "code": "try:", "indent": 0 },
+        { "code": "print(numbers[5])", "indent": 1 },
+        { "code": "except IndexError:", "indent": 0 },
+        { "code": "print('Index out of range')", "indent": 1 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    }
+  ]
+}

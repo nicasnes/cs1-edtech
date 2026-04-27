@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 9: Testing & Debugging - CS1</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="../../index.html">Home</a>
+    <a href="../../assignments/index.html">Assignments</a>
+    <a href="../../docs/index.html">SDK Docs</a>
+    <a href="../../instructor-guide.html">Instructor Guide</a>
+  </nav>
+
+  <h1>Week 9: Testing & Debugging</h1>
+  <p>Unit tests, debugger, testing strategies</p>
+
+  <h2>Topics</h2>
+  <ul>
+    <li>Why testing matters: catching bugs early, building confidence</li>
+    <li>Manual testing vs automated testing</li>
+    <li>Writing simple test cases with assert statements</li>
+    <li>Edge cases: what happens at the boundaries?</li>
+    <li>Introduction to Python's unittest or pytest</li>
+    <li>Debugging strategies: print statements, reading error messages</li>
+    <li>Using the VS Code debugger: breakpoints and stepping through code</li>
+    <li>Common bugs in CS1: off-by-one errors, variable shadowing, mutation</li>
+    <li>Test-driven development: writing tests before code</li>
+  </ul>
+
+  <h2>Peer Instruction Questions</h2>
+
+  <h3>Question 1: Assert Statements</h3>
+  <p>What happens when this code runs?</p>
+  <pre>result = 5 + 3
+assert result == 10</pre>
+  <ol type="A">
+    <li>Nothing, the program continues normally</li>
+    <li>Prints "False"</li>
+    <li>Raises an AssertionError</li>
+    <li>Returns False</li>
+  </ol>
+  <p>Answer: C</p>
+
+  <h3>Question 2: Test Coverage</h3>
+  <p>You are testing a function that checks if a number is positive. Which set of test cases provides better coverage?</p>
+  <ol type="A">
+    <li>Test with 5, 10, 15</li>
+    <li>Test with 5, 0, -5</li>
+    <li>Test with 1, 2, 3</li>
+    <li>Test with 100, 200, 300</li>
+  </ol>
+  <p>Answer: B</p>
+
+  <h2>Active Learning Activity</h2>
+
+  <h3>Bug Hunt Exercise</h3>
+  <p>
+    Students are given a short program with intentional bugs. Working in pairs, they use print statements to trace execution and identify where the bug occurs. Then they use assert statements to verify their fix works correctly.
+  </p>
+  <p>
+    Discuss different debugging strategies: reading error messages carefully, using print to see intermediate values, and testing edge cases.
+  </p>
+
+  <h2>Practice</h2>
+  <ul>
+    <li><a href="../../problems/week9-testing.syntax.json">Syntax Exercises</a></li>
+    <li><a href="../../problems/week9-testing.parsons.json">Parsons Problems</a></li>
+  </ul>
+
+</body>
+</html>

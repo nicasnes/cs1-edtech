@@ -1,0 +1,61 @@
+{
+  "id": "week6-syntax",
+  "title": "Week 6: Functions & Abstraction",
+  "exercises": [
+    {
+      "id": "def-keyword",
+      "title": "Function Definition",
+      "description": "Fill in the blank to define a function.",
+      "type": "fill-blank",
+      "code": "_____ greet():\n    print(\"Hello!\")",
+      "blanks": [
+        { "id": 0, "position": 0, "length": 5, "answer": "def", "placeholder": "_____" }
+      ],
+      "hints": ["This keyword defines a new function"]
+    },
+    {
+      "id": "function-param",
+      "title": "Function Parameter",
+      "description": "Fill in the blank with the parameter name.",
+      "type": "fill-blank",
+      "code": "def greet(_____):\n    print(\"Hello, \" + name)",
+      "blanks": [
+        { "id": 0, "position": 10, "length": 5, "answer": "name", "placeholder": "_____" }
+      ],
+      "hints": ["The parameter is used inside the function"]
+    },
+    {
+      "id": "return-keyword",
+      "title": "Return Statement",
+      "description": "Fill in the blank to return a value from the function.",
+      "type": "fill-blank",
+      "code": "def add(a, b):\n    _____ a + b",
+      "blanks": [
+        { "id": 0, "position": 15, "length": 5, "answer": "return", "placeholder": "_____" }
+      ],
+      "hints": ["This keyword sends a value back from a function"]
+    },
+    {
+      "id": "function-call",
+      "title": "Function Call",
+      "description": "Fill in the blank to call the function with argument 5.",
+      "type": "fill-blank",
+      "code": "def double(x):\n    return x * 2\n\nresult = _____(5)",
+      "blanks": [
+        { "id": 0, "position": 35, "length": 5, "answer": "double", "placeholder": "_____" }
+      ],
+      "hints": ["Use the function name to call it"]
+    },
+    {
+      "id": "two-params",
+      "title": "Multiple Parameters",
+      "description": "Fill in the blank to add a second parameter.",
+      "type": "fill-blank",
+      "code": "def multiply(x, _____):\n    return x * y",
+      "blanks": [
+        { "id": 0, "position": 17, "length": 5, "answer": "y", "placeholder": "_____" }
+      ],
+      "hints": ["The parameter is used in the return statement"]
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--vscode-editor-background);
+    color: var(--vscode-foreground);
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+}
+
+/* ============ Layout ============ */
+
+.app {
+    height: 100vh;
+}
+
+.tab-content {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+    height: calc(100vh - 40px);
+    box-sizing: border-box;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+}
+
+/* ============ Media Viewer ============ */
+
+.image-title {
+    font-weight: 600;
+}
+
+.canvas-container {
+    position: relative;
+    flex: 1;
+    min-height: 200px;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.5));
+    border-radius: 4px;
+}
+
+.canvas-container canvas {
+    max-width: 100%;
+    max-height: 100%;
+    image-rendering: pixelated;
+    cursor: crosshair;
+}
+
+.canvas-container canvas.hidden {
+    display: none;
+}
+
+.canvas-flash-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: flash 0.4s ease-out forwards;
+    border-radius: 4px;
+}
+
+@keyframes flash {
+    0% { background-color: rgba(255, 255, 255, 0.25); }
+    100% { background-color: transparent; }
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--vscode-descriptionForeground);
+}
+
+.pixel-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.color-swatch {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--vscode-contrastBorder);
+    border-radius: 2px;
+}
+
+.empty-state {
+    color: var(--vscode-descriptionForeground);
+    text-align: center;
+    padding: 24px;
+}
+
+/* ============ Parsons ============ */
+
+.problem-header h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.1em;
+}
+
+.problem-header p {
+    margin: 0;
+    color: var(--vscode-descriptionForeground);
+}
+
+.parsons-container {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+    min-height: 150px;
+}
+
+.blocks-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.column-header {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--vscode-descriptionForeground);
+    margin-bottom: 6px;
+}
+
+.blocks-area {
+    flex: 1;
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    border-radius: 4px;
+    padding: 8px;
+    min-height: 100px;
+    overflow-y: auto;
+}
+
+.solution-area {
+    border: 2px dashed var(--vscode-contrastBorder);
+}
+
+.solution-area.correct {
+    border-color: var(--vscode-testing-iconPassed);
+    background-color: rgba(35, 134, 54, 0.1);
+}
+
+.solution-area.incorrect {
+    border-color: var(--vscode-testing-iconFailed);
+    background-color: rgba(248, 81, 73, 0.1);
+}
+
+.code-block {
+    background-color: var(--vscode-editor-background);
+    border: 1px solid var(--vscode-contrastBorder);
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    cursor: grab;
+    user-select: none;
+}
+
+.code-block:last-child {
+    margin-bottom: 0;
+}
+
+.code-block:hover {
+    background-color: var(--vscode-list-hoverBackground);
+}
+
+.code-block:active {
+    cursor: grabbing;
+}
+
+.code-block code {
+    font-family: var(--vscode-editor-font-family);
+    font-size: var(--vscode-editor-font-size);
+    white-space: pre;
+}
+
+.drop-hint {
+    color: var(--vscode-descriptionForeground);
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+}
+
+.result-message {
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.result-message.correct {
+    background-color: rgba(35, 134, 54, 0.2);
+    color: var(--vscode-testing-iconPassed);
+}
+
+.result-message.incorrect {
+    background-color: rgba(248, 81, 73, 0.2);
+    color: var(--vscode-testing-iconFailed);
+}
+
+.parsons-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    color: var(--vscode-descriptionForeground);
+}
+
+.problem-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.problem-counter {
+    font-weight: 600;
+}
+
+.problem-progress {
+    color: var(--vscode-descriptionForeground);
+    font-size: 12px;
+}
+
+.answer-status {
+    text-align: center;
+    color: var(--vscode-descriptionForeground);
+    font-size: 12px;
+}
+
+.code-block.dragging {
+    opacity: 0.5;
+}
+
+.solution-area.drag-active {
+    border-color: var(--vscode-focusBorder);
+}
+
+.drop-indicator {
+    height: 3px;
+    background-color: var(--vscode-focusBorder);
+    margin: 4px 0;
+    border-radius: 2px;
+}
+
+.drop-zone-end {
+    min-height: 20px;
+}
+
+.drop-hint.drag-over {
+    background-color: rgba(0, 120, 215, 0.1);
+}
+
+/* ============ Spatial ============ */
+
+.spatial-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.spatial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.spatial-email {
+    font-size: 12px;
+    color: var(--vscode-descriptionForeground);
+}
+
+.challenge-selector {
+    display: flex;
+    gap: 4px;
+}
+
+.challenge-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--vscode-contrastBorder);
+    border-radius: 4px;
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.challenge-btn:hover {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+
+.challenge-btn.selected {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    border-color: var(--vscode-focusBorder);
+}
+
+.challenge-btn.success {
+    border-color: var(--vscode-testing-iconPassed);
+    box-shadow: inset 0 0 0 2px rgba(35, 134, 54, 0.3);
+}
+
+.challenge-btn.incomplete {
+    border-color: var(--vscode-editorWarning-foreground);
+    box-shadow: inset 0 0 0 2px rgba(255, 193, 7, 0.3);
+}
+
+.challenge-btn.error {
+    border-color: var(--vscode-testing-iconFailed);
+    box-shadow: inset 0 0 0 2px rgba(248, 81, 73, 0.3);
+}
+
+.spatial-main {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+}
+
+.spatial-viewer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.spatial-editor {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.result-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.result-badge.success {
+    background: rgba(35, 134, 54, 0.2);
+    color: var(--vscode-testing-iconPassed);
+}
+
+.result-badge.incomplete {
+    background: rgba(255, 193, 7, 0.2);
+    color: var(--vscode-editorWarning-foreground);
+}
+
+.result-badge.error {
+    background: rgba(248, 81, 73, 0.2);
+    color: var(--vscode-testing-iconFailed);
+}
+
+.code-editor {
+    flex: 1;
+    min-height: 150px;
+    font-family: var(--vscode-editor-font-family) !important;
+}
+
+.code-editor::part(control) {
+    font-family: var(--vscode-editor-font-family);
+}
+
+.execution-error {
+    padding: 8px 12px;
+    background: rgba(248, 81, 73, 0.1);
+    border: 1px solid var(--vscode-testing-iconFailed);
+    border-radius: 4px;
+    color: var(--vscode-testing-iconFailed);
+    font-size: 12px;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.command-reference {
+    font-size: 12px;
+}
+
+.command-reference summary {
+    cursor: pointer;
+    color: var(--vscode-descriptionForeground);
+}
+
+.command-reference ul {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.command-reference li {
+    margin: 4px 0;
+}
+
+.command-reference code {
+    background: var(--vscode-textCodeBlock-background);
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: var(--vscode-editor-font-family);
+}
+
+/* Three.js Canvas */
+.three-canvas {
+    border-radius: 4px;
+    overflow: hidden;
+    background: #1e1e1e;
+}
+
+.three-canvas canvas {
+    display: block;
+}
+
+/* Grid Renderer */
+.grid-renderer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.grid-legend {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    font-size: 11px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+/* Polyhedra Renderer */
+.polyhedra-renderer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.polyhedra-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--vscode-descriptionForeground);
+}
+
+.axis-legend {
+    display: flex;
+    gap: 8px;
+}
+
+/* Spatial Errors */
+.spatial-errors {
+    background: rgba(248, 81, 73, 0.1);
+    border: 1px solid var(--vscode-testing-iconFailed);
+    border-radius: 4px;
+    padding: 12px;
+}
+
+.spatial-errors h3 {
+    margin: 0 0 8px 0;
+    color: var(--vscode-testing-iconFailed);
+}
+
+.error-item {
+    margin: 4px 0;
+    font-size: 12px;
+}
+
+.error-location {
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.error-message {
+    color: var(--vscode-errorForeground);
+}

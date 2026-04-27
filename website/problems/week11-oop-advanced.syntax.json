@@ -1,0 +1,89 @@
+{
+  "id": "week11-oop-advanced-syntax",
+  "title": "Week 11: OOP Advanced Syntax",
+  "exercises": [
+    {
+      "id": "inheritance-syntax",
+      "title": "Inheritance Declaration",
+      "description": "Complete the code to make Cat inherit from Animal.",
+      "code": "class Animal:\n    pass\n\nclass Cat(_____):\n    pass",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 38,
+          "length": 5,
+          "answer": "Animal",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Put the parent class name in parentheses"]
+    },
+    {
+      "id": "super-syntax",
+      "title": "Calling Parent Constructor",
+      "description": "Fix the super() call to properly invoke the parent constructor.",
+      "code": "class Shape:\n    def __init__(self, color):\n        self.color = color\n\nclass Circle(Shape):\n    def __init__(self, color, radius):\n        Shape.__init__(color)\n        self.radius = radius",
+      "errors": [
+        {
+          "line": 7,
+          "column": 9,
+          "message": "Use super().__init__() instead of calling parent directly",
+          "fix": "        super().__init__(color)"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Use super().__init__() to call the parent constructor"]
+    },
+    {
+      "id": "property-decorator",
+      "title": "Property Decorator",
+      "description": "Complete the decorator to make this a property.",
+      "code": "class Square:\n    def __init__(self, side):\n        self.side = side\n    \n    _____\n    def area(self):\n        return self.side ** 2",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 75,
+          "length": 5,
+          "answer": "@property",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use @property decorator before the method"]
+    },
+    {
+      "id": "class-variable-access",
+      "title": "Accessing Class Variables",
+      "description": "Fix the code to properly access the class variable.",
+      "code": "class Config:\n    version = '1.0'\n\nprint(config.version)",
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Class name should be capitalized when accessing class variables",
+          "fix": "print(Config.version)"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Access class variables using the class name, not a lowercase version"]
+    },
+    {
+      "id": "staticmethod-decorator",
+      "title": "Static Method",
+      "description": "Complete the decorator to make this a static method.",
+      "code": "class Math:\n    _____\n    def add(a, b):\n        return a + b",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 16,
+          "length": 5,
+          "answer": "@staticmethod",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use @staticmethod decorator for methods that don't need self"]
+    }
+  ]
+}

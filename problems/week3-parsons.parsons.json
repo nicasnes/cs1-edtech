@@ -1,0 +1,68 @@
+{
+  "id": "week3-parsons",
+  "title": "Week 3: Getting Started",
+  "problems": [
+    {
+      "id": "hello-world",
+      "title": "Hello World",
+      "description": "Arrange the code to print 'Hello, World!' to the screen.",
+      "codeLines": [
+        { "code": "print(\"Hello, World!\")", "indent": 0 },
+        { "code": "Print(\"Hello, World!\")", "indent": 0, "distractor": true }
+      ],
+      "solution": [0],
+      "shuffle": true
+    },
+    {
+      "id": "print-number",
+      "title": "Print a Number",
+      "description": "Arrange the code to print the number 42.",
+      "codeLines": [
+        { "code": "x = 42", "indent": 0 },
+        { "code": "print(x)", "indent": 0 },
+        { "code": "print x", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1],
+      "shuffle": true
+    },
+    {
+      "id": "simple-addition",
+      "title": "Simple Addition",
+      "description": "Arrange the code to add two numbers and print the result.",
+      "codeLines": [
+        { "code": "a = 5", "indent": 0 },
+        { "code": "b = 3", "indent": 0 },
+        { "code": "total = a + b", "indent": 0 },
+        { "code": "print(total)", "indent": 0 },
+        { "code": "total = a - b", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "string-greeting",
+      "title": "String Greeting",
+      "description": "Arrange the code to create and print a greeting message.",
+      "codeLines": [
+        { "code": "name = \"Alice\"", "indent": 0 },
+        { "code": "greeting = \"Hello, \" + name", "indent": 0 },
+        { "code": "print(greeting)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "basic-math",
+      "title": "Basic Math",
+      "description": "Arrange the code to calculate the area of a rectangle.",
+      "codeLines": [
+        { "code": "width = 5", "indent": 0 },
+        { "code": "height = 3", "indent": 0 },
+        { "code": "area = width * height", "indent": 0 },
+        { "code": "print(area)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    }
+  ]
+}

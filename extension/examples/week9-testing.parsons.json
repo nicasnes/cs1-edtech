@@ -1,0 +1,77 @@
+{
+  "id": "week9-testing",
+  "title": "Week 9: Testing & Debugging",
+  "problems": [
+    {
+      "id": "simple-assert",
+      "title": "Basic Assert Statement",
+      "description": "Arrange the code to test that a function returns the expected value.",
+      "codeLines": [
+        { "code": "def add(a, b):", "indent": 0 },
+        { "code": "return a + b", "indent": 1 },
+        { "code": "result = add(3, 5)", "indent": 0 },
+        { "code": "assert result == 8", "indent": 0 },
+        { "code": "assert result == 5", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "test-edge-cases",
+      "title": "Testing Edge Cases",
+      "description": "Arrange the code to test a function with boundary values.",
+      "codeLines": [
+        { "code": "def is_positive(n):", "indent": 0 },
+        { "code": "return n > 0", "indent": 1 },
+        { "code": "assert is_positive(1) == True", "indent": 0 },
+        { "code": "assert is_positive(0) == False", "indent": 0 },
+        { "code": "assert is_positive(-1) == False", "indent": 0 },
+        { "code": "assert is_positive(0) == True", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "debug-print",
+      "title": "Debugging with Print",
+      "description": "Arrange the code to debug a function by printing intermediate values.",
+      "codeLines": [
+        { "code": "def calculate_average(numbers):", "indent": 0 },
+        { "code": "total = sum(numbers)", "indent": 1 },
+        { "code": "print(f'Total: {total}')", "indent": 1 },
+        { "code": "count = len(numbers)", "indent": 1 },
+        { "code": "print(f'Count: {count}')", "indent": 1 },
+        { "code": "return total / count", "indent": 1 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "test-string-function",
+      "title": "Testing String Operations",
+      "description": "Arrange the code to test a function that reverses a string.",
+      "codeLines": [
+        { "code": "def reverse_string(s):", "indent": 0 },
+        { "code": "return s[::-1]", "indent": 1 },
+        { "code": "assert reverse_string('hello') == 'olleh'", "indent": 0 },
+        { "code": "assert reverse_string('') == ''", "indent": 0 },
+        { "code": "assert reverse_string('a') == 'a'", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "fix-off-by-one",
+      "title": "Finding Off-By-One Errors",
+      "description": "Arrange the code to correctly iterate through a list without going out of bounds.",
+      "codeLines": [
+        { "code": "items = ['a', 'b', 'c']", "indent": 0 },
+        { "code": "for i in range(len(items)):", "indent": 0 },
+        { "code": "print(items[i])", "indent": 1 },
+        { "code": "for i in range(len(items) + 1):", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    }
+  ]
+}

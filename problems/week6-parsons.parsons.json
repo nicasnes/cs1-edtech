@@ -1,0 +1,72 @@
+{
+  "id": "week6-parsons",
+  "title": "Week 6: Functions & Abstraction",
+  "problems": [
+    {
+      "id": "define-function",
+      "title": "Define a Function",
+      "description": "Arrange the code to define and call a function.",
+      "codeLines": [
+        { "code": "def say_hello():", "indent": 0 },
+        { "code": "print(\"Hello!\")", "indent": 1 },
+        { "code": "say_hello()", "indent": 0 }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "function-with-param",
+      "title": "Function with Parameter",
+      "description": "Arrange the code to define a function that takes a name.",
+      "codeLines": [
+        { "code": "def greet(name):", "indent": 0 },
+        { "code": "print(\"Hello, \" + name)", "indent": 1 },
+        { "code": "greet(\"Alice\")", "indent": 0 },
+        { "code": "def greet():", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "function-return",
+      "title": "Function with Return",
+      "description": "Arrange the code to define a function that returns double a number.",
+      "codeLines": [
+        { "code": "def double(x):", "indent": 0 },
+        { "code": "return x * 2", "indent": 1 },
+        { "code": "result = double(5)", "indent": 0 },
+        { "code": "print(result)", "indent": 0 },
+        { "code": "print x * 2", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "two-param-function",
+      "title": "Function with Two Parameters",
+      "description": "Arrange the code to define and call a function that adds two numbers.",
+      "codeLines": [
+        { "code": "def add(a, b):", "indent": 0 },
+        { "code": "return a + b", "indent": 1 },
+        { "code": "result = add(3, 4)", "indent": 0 },
+        { "code": "print(result)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "function-calling-function",
+      "title": "Function Calling Function",
+      "description": "Arrange the code where one function calls another.",
+      "codeLines": [
+        { "code": "def square(x):", "indent": 0 },
+        { "code": "return x * x", "indent": 1 },
+        { "code": "def sum_of_squares(a, b):", "indent": 0 },
+        { "code": "return square(a) + square(b)", "indent": 1 },
+        { "code": "print(sum_of_squares(3, 4))", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    }
+  ]
+}

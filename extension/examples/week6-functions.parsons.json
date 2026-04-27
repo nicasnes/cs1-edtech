@@ -1,0 +1,76 @@
+{
+  "id": "week6-functions",
+  "title": "Week 6: Functions & Abstraction",
+  "problems": [
+    {
+      "id": "simple-function",
+      "title": "Simple Function",
+      "description": "Arrange the code to define and call a function that prints 'Hello'.",
+      "codeLines": [
+        { "code": "def say_hello():", "indent": 0 },
+        { "code": "print('Hello')", "indent": 1 },
+        { "code": "say_hello()", "indent": 0 },
+        { "code": "say_hello", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "function-with-return",
+      "title": "Function with Return",
+      "description": "Arrange the code to define a function that returns the square of a number.",
+      "codeLines": [
+        { "code": "def square(n):", "indent": 0 },
+        { "code": "return n * n", "indent": 1 },
+        { "code": "result = square(4)", "indent": 0 },
+        { "code": "print(result)", "indent": 0 },
+        { "code": "print n * n", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "function-two-params",
+      "title": "Function with Two Parameters",
+      "description": "Arrange the code to define a function that adds two numbers.",
+      "codeLines": [
+        { "code": "def add(a, b):", "indent": 0 },
+        { "code": "total = a + b", "indent": 1 },
+        { "code": "return total", "indent": 1 },
+        { "code": "result = add(3, 5)", "indent": 0 },
+        { "code": "print(result)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "functions-calling-functions",
+      "title": "Functions Calling Functions",
+      "description": "Arrange the code where one function calls another.",
+      "codeLines": [
+        { "code": "def double(x):", "indent": 0 },
+        { "code": "return x * 2", "indent": 1 },
+        { "code": "def quadruple(x):", "indent": 0 },
+        { "code": "return double(double(x))", "indent": 1 },
+        { "code": "print(quadruple(3))", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "function-as-argument",
+      "title": "Function as Argument",
+      "description": "Arrange the code to pass a function as an argument to another function.",
+      "codeLines": [
+        { "code": "def add_one(n):", "indent": 0 },
+        { "code": "return n + 1", "indent": 1 },
+        { "code": "def apply_twice(func, x):", "indent": 0 },
+        { "code": "return func(func(x))", "indent": 1 },
+        { "code": "result = apply_twice(add_one, 5)", "indent": 0 },
+        { "code": "print(result)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    }
+  ]
+}

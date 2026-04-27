@@ -1,0 +1,89 @@
+{
+  "id": "week4-variables-syntax",
+  "title": "Week 4: Variables & Expressions Syntax",
+  "exercises": [
+    {
+      "id": "variable-assignment",
+      "title": "Variable Assignment",
+      "description": "Complete the assignment statement to store 42 in a variable.",
+      "code": "answer _____ 42",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 7,
+          "length": 5,
+          "answer": "=",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use = to assign a value to a variable"]
+    },
+    {
+      "id": "fix-variable-name",
+      "title": "Fix Variable Name",
+      "description": "This variable name is invalid. Fix it.",
+      "code": "my-name = 'Alice'",
+      "errors": [
+        {
+          "line": 1,
+          "column": 3,
+          "message": "Variable names cannot contain hyphens, use underscores",
+          "fix": "my_name = 'Alice'"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Variable names use underscores, not hyphens"]
+    },
+    {
+      "id": "update-variable",
+      "title": "Update Variable",
+      "description": "Fill in the shorthand operator to add 5 to x.",
+      "code": "x = 10\nx _____ 5\nprint(x)  # Should print 15",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 13,
+          "length": 5,
+          "answer": "+=",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use += to add and assign in one step"]
+    },
+    {
+      "id": "input-function",
+      "title": "Getting Input",
+      "description": "Complete the code to get the user's name.",
+      "code": "name = _____('What is your name? ')",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 7,
+          "length": 5,
+          "answer": "input",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["The function to get user input is called input()"]
+    },
+    {
+      "id": "fix-numeric-start",
+      "title": "Fix Invalid Variable",
+      "description": "Variable names cannot start with a number. Fix this.",
+      "code": "2nd_place = 'Silver'",
+      "errors": [
+        {
+          "line": 1,
+          "column": 1,
+          "message": "Variable names cannot start with a number",
+          "fix": "second_place = 'Silver'"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Use a word instead of starting with a digit"]
+    }
+  ]
+}

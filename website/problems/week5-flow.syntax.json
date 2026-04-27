@@ -1,0 +1,89 @@
+{
+  "id": "week5-flow-syntax",
+  "title": "Week 5: Flow Control Syntax",
+  "exercises": [
+    {
+      "id": "if-statement",
+      "title": "If Statement",
+      "description": "Complete the if statement to check if x is greater than 10.",
+      "code": "x = 15\n_____ x > 10:\n    print('x is large')",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 8,
+          "length": 5,
+          "answer": "if",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Conditional statements start with 'if'"]
+    },
+    {
+      "id": "comparison-operator",
+      "title": "Comparison Operator",
+      "description": "Fill in the operator to check if two values are equal.",
+      "code": "password = 'secret'\nif password _____ 'secret':\n    print('Access granted')",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 33,
+          "length": 5,
+          "answer": "==",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use == to compare equality (not = which is assignment)"]
+    },
+    {
+      "id": "fix-colon",
+      "title": "Fix Missing Colon",
+      "description": "This if statement is missing something at the end.",
+      "code": "if x > 5\n    print('big')",
+      "errors": [
+        {
+          "line": 1,
+          "column": 8,
+          "message": "if statement must end with a colon",
+          "fix": "if x > 5:\n    print('big')"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["if statements end with a colon (:)"]
+    },
+    {
+      "id": "for-loop-range",
+      "title": "For Loop with Range",
+      "description": "Complete the for loop to iterate 5 times (0 through 4).",
+      "code": "for i in range(_____):\n    print(i)",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 15,
+          "length": 5,
+          "answer": "5",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["range(5) gives you 0, 1, 2, 3, 4"]
+    },
+    {
+      "id": "fix-indentation",
+      "title": "Fix Indentation",
+      "description": "The code inside the if block needs proper indentation.",
+      "code": "if True:\nprint('Hello')",
+      "errors": [
+        {
+          "line": 2,
+          "column": 1,
+          "message": "Code inside if block must be indented",
+          "fix": "if True:\n    print('Hello')"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Python uses indentation to define code blocks"]
+    }
+  ]
+}

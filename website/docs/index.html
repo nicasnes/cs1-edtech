@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS1 Media Library Reference</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../assignments/index.html">Assignments</a>
+    <a href="index.html">SDK Docs</a>
+    <a href="../instructor-guide.html">Instructor Guide</a>
+  </nav>
+
+  <h1>CS1 Media Library Reference</h1>
+
+  <p>This is the API reference for the <code>cs1</code> library used in this course.</p>
+
+  <nav class="docs-nav">
+    <p>Contents</p>
+    <ol>
+      <li><a href="#importing">Importing</a></li>
+      <li><a href="#image-class">Image Class</a></li>
+      <li><a href="#pixel-class">Pixel Class</a></li>
+      <li><a href="#sampleimage-enum">SampleImage Enum</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+    </ol>
+  </nav>
+
+  <hr>
+
+  <section id="importing">
+    <h2>Importing</h2>
+    <p>At the top of your Python file:</p>
+    <pre><code>from cs1 import Image, SampleImage</code></pre>
+  </section>
+
+  <hr>
+
+  <section id="image-class">
+    <h2>Image Class</h2>
+
+    <h3>Creating Images</h3>
+    <table>
+      <tr><th>Method</th><th>Description</th><th>Example</th></tr>
+      <tr>
+        <td><code>Image(path)</code></td>
+        <td>Load an image from a file</td>
+        <td><code>img = Image("photo.jpg")</code></td>
+      </tr>
+      <tr>
+        <td><code>Image.sample(sample)</code></td>
+        <td>Load a built-in sample image</td>
+        <td><code>img = Image.sample(SampleImage.BEACH)</code></td>
+      </tr>
+    </table>
+
+    <h3>Properties</h3>
+    <table>
+      <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+      <tr>
+        <td><code>.width</code></td>
+        <td>int</td>
+        <td>Image width in pixels</td>
+      </tr>
+      <tr>
+        <td><code>.height</code></td>
+        <td>int</td>
+        <td>Image height in pixels</td>
+      </tr>
+    </table>
+
+    <h3>Methods</h3>
+    <table>
+      <tr><th>Method</th><th>Description</th><th>Returns</th></tr>
+      <tr>
+        <td><code>.get_pixel(x, y)</code></td>
+        <td>Get pixel at position (x, y)</td>
+        <td>Pixel</td>
+      </tr>
+      <tr>
+        <td><code>.show()</code></td>
+        <td>Display in Media Viewer</td>
+        <td>None</td>
+      </tr>
+      <tr>
+        <td><code>.show(title)</code></td>
+        <td>Display with a title</td>
+        <td>None</td>
+      </tr>
+      <tr>
+        <td><code>.save(path)</code></td>
+        <td>Save to a file</td>
+        <td>None</td>
+      </tr>
+      <tr>
+        <td><code>.copy()</code></td>
+        <td>Create a duplicate of the image</td>
+        <td>Image</td>
+      </tr>
+    </table>
+
+    <h3>Supported File Types</h3>
+    <ul>
+      <li><code>.jpg</code> / <code>.jpeg</code>: Photos (no transparency support)</li>
+      <li><code>.png</code>: Graphics with transparency</li>
+      <li><code>.gif</code>: Simple graphics (first frame only)</li>
+      <li><code>.bmp</code>: Uncompressed images</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section id="pixel-class">
+    <h2>Pixel Class</h2>
+    <p>Obtained via <code>img.get_pixel(x, y)</code>. Modifying a pixel directly modifies the image.</p>
+
+    <h3>Properties</h3>
+    <table>
+      <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+      <tr><td><code>.x</code></td><td>int</td><td>X coordinate</td></tr>
+      <tr><td><code>.y</code></td><td>int</td><td>Y coordinate</td></tr>
+    </table>
+
+    <h3>Getting Color Values</h3>
+    <table>
+      <tr><th>Method</th><th>Returns</th></tr>
+      <tr><td><code>.get_red()</code></td><td>int (0-255)</td></tr>
+      <tr><td><code>.get_green()</code></td><td>int (0-255)</td></tr>
+      <tr><td><code>.get_blue()</code></td><td>int (0-255)</td></tr>
+      <tr><td><code>.get_alpha()</code></td><td>int (0-255)</td></tr>
+      <tr><td><code>.get_rgb()</code></td><td>tuple (r, g, b)</td></tr>
+      <tr><td><code>.get_rgba()</code></td><td>tuple (r, g, b, a)</td></tr>
+    </table>
+
+    <h3>Setting Color Values</h3>
+    <table>
+      <tr><th>Method</th><th>Parameters</th></tr>
+      <tr><td><code>.set_red(value)</code></td><td>int (0-255)</td></tr>
+      <tr><td><code>.set_green(value)</code></td><td>int (0-255)</td></tr>
+      <tr><td><code>.set_blue(value)</code></td><td>int (0-255)</td></tr>
+      <tr><td><code>.set_alpha(value)</code></td><td>int (0-255)</td></tr>
+      <tr><td><code>.set_rgb(r, g, b)</code></td><td>three ints (0-255)</td></tr>
+      <tr><td><code>.set_rgba(r, g, b, a)</code></td><td>four ints (0-255)</td></tr>
+    </table>
+  </section>
+
+  <hr>
+
+  <section id="sampleimage-enum">
+    <h2>SampleImage Enum</h2>
+    <p>Built-in images for testing. Use with <code>Image.sample()</code>.</p>
+    <table>
+      <tr><th>Value</th><th>Description</th></tr>
+      <tr><td><code>SampleImage.BEACH</code></td><td>Beach scene</td></tr>
+      <tr><td><code>SampleImage.CAT</code></td><td>Cat photo</td></tr>
+      <tr><td><code>SampleImage.CITY</code></td><td>City skyline</td></tr>
+    </table>
+  </section>
+
+  <hr>
+
+  <section id="troubleshooting">
+    <h2>Troubleshooting</h2>
+
+    <h3>ModuleNotFoundError: No module named 'cs1'</h3>
+    <p>The cs1 library is not installed. Try:</p>
+    <ol>
+      <li>Close and reopen VS Code</li>
+      <li>Run any Python file to trigger environment setup</li>
+    </ol>
+
+    <h3>FileNotFoundError: No such file or directory</h3>
+    <p>The image file was not found. Check:</p>
+    <ul>
+      <li>Is the file in the same folder as your Python file?</li>
+      <li>Is the filename spelled correctly (including capitalization)?</li>
+      <li>Did you include the file extension (<code>.jpg</code>, <code>.png</code>, etc.)?</li>
+    </ul>
+
+    <h3>Image appears black or wrong colors</h3>
+    <ul>
+      <li>Make sure you are calling <code>img.show()</code> after modifying pixels</li>
+      <li>Check that your color calculations stay within 0-255</li>
+    </ul>
+
+    <h3>Changes are not showing</h3>
+    <ul>
+      <li>Did you call <code>img.show()</code> after making changes?</li>
+      <li>Are you modifying a copy instead of the original (or vice versa)?</li>
+      <li>Is the Media Viewer panel open?</li>
+    </ul>
+  </section>
+
+</body>
+</html>

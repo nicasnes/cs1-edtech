@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 10: OOP Fundamentals - CS1</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="../../index.html">Home</a>
+    <a href="../../assignments/index.html">Assignments</a>
+    <a href="../../docs/index.html">SDK Docs</a>
+    <a href="../../instructor-guide.html">Instructor Guide</a>
+  </nav>
+
+  <h1>Week 10: OOP Fundamentals</h1>
+  <p>Classes, objects, constructors, instance members</p>
+
+  <h2>Topics</h2>
+  <ul>
+    <li>What is object-oriented programming and why use it?</li>
+    <li>Classes as blueprints, objects as instances</li>
+    <li>Defining a class with the class keyword</li>
+    <li>The __init__ method: constructing objects</li>
+    <li>Instance variables: storing data in objects with self</li>
+    <li>Instance methods: functions that belong to objects</li>
+    <li>Calling methods on objects with dot notation</li>
+    <li>Designing classes: what data and behavior belong together?</li>
+    <li>Example: building a simple Pixel or Color class</li>
+    <li>Introduction to Java syntax: comparing Python classes to Java classes</li>
+    <li>Java basics: types, semicolons, braces, and public/private</li>
+  </ul>
+
+  <h2>Peer Instruction Questions</h2>
+
+  <h3>Question 1: Instance vs Class</h3>
+  <p>How many Dog objects are created by this code?</p>
+  <pre>class Dog:
+    def __init__(self, name):
+        self.name = name
+
+dog1 = Dog("Buddy")
+dog2 = Dog("Max")
+dog3 = dog1</pre>
+  <ol type="A">
+    <li>1</li>
+    <li>2</li>
+    <li>3</li>
+    <li>4</li>
+  </ol>
+  <p>Answer: B</p>
+
+  <h3>Question 2: Self Parameter</h3>
+  <p>What is the purpose of <code>self</code> in instance methods?</p>
+  <ol type="A">
+    <li>It is a keyword required by Python syntax</li>
+    <li>It refers to the class itself</li>
+    <li>It refers to the specific instance the method is called on</li>
+    <li>It is optional and can be omitted</li>
+  </ol>
+  <p>Answer: C</p>
+
+  <h2>Active Learning Activity</h2>
+
+  <h3>Design a Class</h3>
+  <p>
+    Students design a simple class to represent a BankAccount. It should have a constructor that takes an initial balance, a method to deposit money, a method to withdraw money, and a method to get the current balance.
+  </p>
+  <p>
+    After implementation, students create several BankAccount objects and test their methods. Discuss what data belongs in the object (instance variables) versus what should be parameters to methods.
+  </p>
+
+  <h2>Practice</h2>
+  <ul>
+    <li><a href="../../problems/week10-oop.syntax.json">Syntax Exercises</a></li>
+    <li><a href="../../problems/week10-oop.parsons.json">Parsons Problems</a></li>
+  </ul>
+
+</body>
+</html>

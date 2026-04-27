@@ -1,0 +1,90 @@
+{
+  "id": "week9-testing-syntax",
+  "title": "Week 9: Testing & Debugging Syntax",
+  "exercises": [
+    {
+      "id": "assert-keyword",
+      "title": "Assert Statement",
+      "description": "Complete the code to test that result equals 10.",
+      "code": "result = 5 + 5\n_____ result == 10",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 18,
+          "length": 5,
+          "answer": "assert",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use the keyword that checks if a condition is true"]
+    },
+    {
+      "id": "assert-comparison",
+      "title": "Assert Comparison",
+      "description": "Fix the assertion to check if x is less than 10.",
+      "code": "x = 5\nassert x > 10  # Should check if x is less than 10",
+      "errors": [
+        {
+          "line": 2,
+          "column": 10,
+          "message": "Wrong comparison operator for 'less than'",
+          "fix": "assert x < 10"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Use < for less than, not >"]
+    },
+    {
+      "id": "test-equality",
+      "title": "Testing Equality",
+      "description": "Complete the test to check if the function returns 'HELLO'.",
+      "code": "def shout(text):\n    return text.upper()\n\nassert shout('hello') _____ 'HELLO'",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 66,
+          "length": 5,
+          "answer": "==",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use == to test equality"]
+    },
+    {
+      "id": "debug-print-statement",
+      "title": "Debug with Print",
+      "description": "Add a print statement to see the value of total before returning.",
+      "code": "def sum_list(nums):\n    total = sum(nums)\n    _____(f'Total is: {total}')\n    return total",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 47,
+          "length": 5,
+          "answer": "print",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use the function that displays output to the console"]
+    },
+    {
+      "id": "test-none-return",
+      "title": "Testing None Values",
+      "description": "Complete the assertion to check if the function returns None.",
+      "code": "def do_nothing():\n    pass\n\nassert do_nothing() _____ None",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 48,
+          "length": 5,
+          "answer": "is",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use 'is' to check identity with None, not =="]
+    }
+  ]
+}

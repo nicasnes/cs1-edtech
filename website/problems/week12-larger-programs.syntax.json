@@ -1,0 +1,90 @@
+{
+  "id": "week12-larger-programs-syntax",
+  "title": "Week 12: Building Larger Programs Syntax",
+  "exercises": [
+    {
+      "id": "import-statement",
+      "title": "Import Statement",
+      "description": "Complete the import statement to use the random module.",
+      "code": "_____ random\n\nnumber = random.randint(1, 10)",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 0,
+          "length": 5,
+          "answer": "import",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use the import keyword to bring in a module"]
+    },
+    {
+      "id": "file-read-mode",
+      "title": "File Read Mode",
+      "description": "Complete the code to open a file for reading.",
+      "code": "with open('data.txt', _____) as f:\n    content = f.read()",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 22,
+          "length": 5,
+          "answer": "'r'",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use 'r' for read mode"]
+    },
+    {
+      "id": "with-statement",
+      "title": "With Statement",
+      "description": "Complete the with statement to open a file.",
+      "code": "_____ open('output.txt', 'w') as file:\n    file.write('Hello')",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 0,
+          "length": 5,
+          "answer": "with",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use 'with' for context management of files"]
+    },
+    {
+      "id": "file-write-method",
+      "title": "Writing to a File",
+      "description": "Fix the code to write to the file instead of reading.",
+      "code": "with open('log.txt', 'w') as f:\n    f.read('Log entry')",
+      "errors": [
+        {
+          "line": 2,
+          "column": 7,
+          "message": "Use write() to write to a file, not read()",
+          "fix": "    f.write('Log entry')"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Use write() method when file is opened in write mode"]
+    },
+    {
+      "id": "main-guard",
+      "title": "Main Guard",
+      "description": "Complete the if statement to check if this is the main module.",
+      "code": "def main():\n    print('Running main')\n\nif __name__ _____ '__main__':\n    main()",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 56,
+          "length": 5,
+          "answer": "==",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use == to check equality"]
+    }
+  ]
+}

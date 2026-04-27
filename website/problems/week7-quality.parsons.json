@@ -1,0 +1,76 @@
+{
+  "id": "week7-quality",
+  "title": "Week 7: Code Quality",
+  "problems": [
+    {
+      "id": "function-with-docstring",
+      "title": "Function with Docstring",
+      "description": "Arrange the code to create a properly documented function.",
+      "codeLines": [
+        { "code": "def multiply(a, b):", "indent": 0 },
+        { "code": "\"\"\"Return the product of a and b.\"\"\"", "indent": 1 },
+        { "code": "return a * b", "indent": 1 },
+        { "code": "# Return the product of a and b", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "top-down-design",
+      "title": "Top-Down Design",
+      "description": "Arrange the stubs first, then the implementation.",
+      "codeLines": [
+        { "code": "def calculate_total(items):", "indent": 0 },
+        { "code": "\"\"\"Calculate the total price of all items.\"\"\"", "indent": 1 },
+        { "code": "total = 0", "indent": 1 },
+        { "code": "for item in items:", "indent": 1 },
+        { "code": "total += item", "indent": 2 },
+        { "code": "return total", "indent": 1 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "refactor-duplicate",
+      "title": "Refactor Duplicate Code",
+      "description": "Arrange code that extracts common logic into a function.",
+      "codeLines": [
+        { "code": "def format_greeting(name):", "indent": 0 },
+        { "code": "return 'Hello, ' + name + '!'", "indent": 1 },
+        { "code": "greeting1 = format_greeting('Alice')", "indent": 0 },
+        { "code": "greeting2 = format_greeting('Bob')", "indent": 0 },
+        { "code": "greeting1 = 'Hello, ' + 'Alice' + '!'", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "readable-conditions",
+      "title": "Readable Conditions",
+      "description": "Arrange code using a well-named boolean for clarity.",
+      "codeLines": [
+        { "code": "age = 25", "indent": 0 },
+        { "code": "is_adult = age >= 18", "indent": 0 },
+        { "code": "if is_adult:", "indent": 0 },
+        { "code": "print('Welcome!')", "indent": 1 },
+        { "code": "if age >= 18:", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "stub-then-implement",
+      "title": "Stub Then Implement",
+      "description": "Arrange code showing a stub being replaced with implementation.",
+      "codeLines": [
+        { "code": "def is_even(n):", "indent": 0 },
+        { "code": "\"\"\"Return True if n is even.\"\"\"", "indent": 1 },
+        { "code": "return n % 2 == 0", "indent": 1 },
+        { "code": "result = is_even(4)", "indent": 0 },
+        { "code": "print(result)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    }
+  ]
+}

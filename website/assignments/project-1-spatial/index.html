@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 1: Spatial Reasoning - CS1</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="../../index.html">Home</a>
+    <a href="../index.html">Assignments</a>
+    <a href="../../docs/index.html">SDK Docs</a>
+    <a href="../../instructor-guide.html">Instructor Guide</a>
+  </nav>
+
+  <h1>Project 1: Spatial Reasoning</h1>
+
+  <p class="meta"><strong>Due:</strong> [DATE] | <strong>Points:</strong> 90</p>
+
+  <h2>Overview</h2>
+  <p>
+    <!--
+    WRITE: 2-3 sentences explaining what this project is about.
+    - Students solve 6 spatial reasoning challenges using a simple command language
+    - 3 grid navigation challenges + 3 rotation challenges
+    - Builds algorithmic thinking before writing real code
+    -->
+    In this project, students will solve spatial reasoning challenges using a custom DSL (domain-specific language).
+    This is essentially a language that we communally define to support a shared understanding of instructions. The project has multiple grid challenges
+    in 3D space, as well as multiple rotation challenges on polyhedrons.
+    <br><br>
+    Students are expected to submit a .spatial file created using the instructor-provided Visual Studio Code extension.
+  </p>
+
+  <h2>Learning Objectives</h2>
+  Spatial confidence is correlated with programming confidence. We would like students to build confidence with
+  spatial reasoning and mental rotation. Programmers have also been shown to build mental models of code execution;
+  spatial training helps to develop this ability. This is research-supported (Bockmon et al., 2020; Jones & Burnett, 2008)
+
+  <ul>
+    <li>Practice procedural decomposition, breaking down instructions into clear steps</li>
+    <li>Develop spatial reasoning and mental rotation skills for 3D objects</li>
+    <li>Experience iteration (run, observe, adjust)</li>
+  </ul>
+
+  <h2>Getting Started</h2>
+  <ol>
+    <li>Install the CS1 Assistant extension in VS Code</li>
+    <li>Open the CS1 Assistant Panel in VS Code</li>
+      <ul><li>Navigate to View -> Command Palette</li>
+      <li>Type "CS1 Assistant: Focus On CS1 Assistant View"</li>
+      <li>Press Enter or click the option.</li></ul>
+    <li>A new window should have appeared. Resize it to your liking, then click the "Spatial" tab.</li>
+    <li>Within the Spatial tab, you will be prompted to set your student email. Select "Set Email" and enter your university email.</li>
+        <ul>
+    <li>Challenges are algorithmically generated based on your student email. They are unique to you.</li></li></ul>
+    <img src="spatial_create_file.png" alt="CS1 Assistant interface showing the Create New File button" height="300px" width="500px"></img>
+    <li>Select "Create New File" </li>
+    <li>Choose a location for your .spatial file. It should automatically open after you save it.</li>
+    <li>Edit the .spatial file to enter your commands, then click "Run" in the UI. Documentation on the DSL is available in both this document and the VSCode extension.</li>
+    <li>Complete each of the challenges, navigating between them using the numbers or arrows at the top of the CS1 Assistant window.</li>
+    </ol>
+  </ol>
+
+  <h2>Challenges</h2>
+
+  <h3>Grid Navigation (Challenges 1-3)</h3>
+  <p>
+    This set of challenges involves navigating increasingly difficult three-dimensional grids. Your goal
+    is to move the purple arrow from the green box to the yellow box, avoiding red obstacles.
+  </p>
+  <img src="grid.png" alt="3D grid showing purple arrow at green start box, yellow goal box, and red obstacles" height="350" width="350"></img>
+  <p>Using your mouse, you may click and drag to rotate the grid view. In addition, you may use the mousewheel to zoom.</p>
+  <p>All directions detailed below are relative to the purple arrow's pointed direction. "Forward" refers to the direction the arrow is pointing.</p>
+
+  <h4>Grid Commands</h4>
+  <table>
+    <tr><th>Command</th><th>Description</th></tr>
+    <tr><td><code>MOVE FORWARD</code></td><td>Move forward 1 cell in the direction you're facing</td></tr>
+    <tr><td><code>MOVE BACK</code></td><td>Move backward 1 cell</td></tr>
+    <tr><td><code>MOVE UP</code></td><td>Move up 1 cell (vertical)</td></tr>
+    <tr><td><code>MOVE DOWN</code></td><td>Move down 1 cell (vertical)</td></tr>
+    <tr><td><code>TURN LEFT</code></td><td>Rotate 90 degrees to the left</td></tr>
+    <tr><td><code>TURN RIGHT</code></td><td>Rotate 90 degrees to the right</td></tr>
+    <tr><td><code>REPEAT n { ... }</code></td><td>Repeat the enclosed commands n times</td></tr>
+  </table>
+
+  <h3>Rotation (Challenges 4-6)</h3>
+  <p>
+    <!--
+    WRITE: Explain the rotation challenges
+    - Rotate a 3D shape to match a target orientation
+    - The shape has colored faces to help you track orientation
+    - Current orientation shown on left, target on right
+    -->
+  </p>
+
+  <h4>Rotation Commands</h4>
+  <table>
+    <tr><th>Command</th><th>Description</th></tr>
+    <tr><td><code>ROTATE X 90</code></td><td>Rotate 90 degrees around the X axis (red)</td></tr>
+    <tr><td><code>ROTATE Y -90</code></td><td>Rotate -90 degrees around the Y axis (green)</td></tr>
+    <tr><td><code>ROTATE Z 180</code></td><td>Rotate 180 degrees around the Z axis (blue)</td></tr>
+    <tr><td><code>REPEAT n { ... }</code></td><td>Repeat the enclosed commands n times</td></tr>
+  </table>
+
+  <h2>Submission</h2>
+  <p>
+    Your .spatial file is your submission. It must be in the syntax provided. Upon submission, if syntax is incorrect, you will be automatically notified by the public autograder assertions.
+    Submit only the .spatial file in Gradescope.
+  </p>
+
+  <h2>Grading</h2>
+  <table>
+    <tr><th>Component</th><th>Points</th></tr>
+    <tr><td>Challenge 1 (Grid - Easy)</td><td>10</td></tr>
+    <tr><td>Challenge 2 (Grid - Medium)</td><td>15</td></tr>
+    <tr><td>Challenge 3 (Grid - Hard)</td><td>20</td></tr>
+    <tr><td>Challenge 4 (Rotation - Easy)</td><td>10</td></tr>
+    <tr><td>Challenge 5 (Rotation - Medium)</td><td>15</td></tr>
+    <tr><td>Challenge 6 (Rotation - Hard)</td><td>20</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>90</strong></td></tr>
+  </table>
+  <p>
+    Each challenge is graded as either success or failure based on the ability to reach the desired end state.
+  </p>
+
+</body>
+</html>

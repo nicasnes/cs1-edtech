@@ -1,0 +1,87 @@
+{
+  "id": "week11-oop-advanced",
+  "title": "Week 11: OOP Advanced",
+  "problems": [
+    {
+      "id": "class-variable",
+      "title": "Class Variable vs Instance Variable",
+      "description": "Arrange the code to use both class and instance variables.",
+      "codeLines": [
+        { "code": "class Employee:", "indent": 0 },
+        { "code": "company = 'TechCorp'", "indent": 1 },
+        { "code": "def __init__(self, name):", "indent": 1 },
+        { "code": "self.name = name", "indent": 2 },
+        { "code": "e = Employee('Alice')", "indent": 0 },
+        { "code": "print(e.name, Employee.company)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "simple-inheritance",
+      "title": "Basic Inheritance",
+      "description": "Arrange the code to create a subclass that inherits from a parent class.",
+      "codeLines": [
+        { "code": "class Animal:", "indent": 0 },
+        { "code": "def speak(self):", "indent": 1 },
+        { "code": "return 'Some sound'", "indent": 2 },
+        { "code": "class Dog(Animal):", "indent": 0 },
+        { "code": "pass", "indent": 1 },
+        { "code": "d = Dog()", "indent": 0 },
+        { "code": "print(d.speak())", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5, 6],
+      "shuffle": true
+    },
+    {
+      "id": "method-override",
+      "title": "Overriding Methods",
+      "description": "Arrange the code to override a parent method in a child class.",
+      "codeLines": [
+        { "code": "class Bird:", "indent": 0 },
+        { "code": "def sound(self):", "indent": 1 },
+        { "code": "return 'chirp'", "indent": 2 },
+        { "code": "class Crow(Bird):", "indent": 0 },
+        { "code": "def sound(self):", "indent": 1 },
+        { "code": "return 'caw'", "indent": 2 },
+        { "code": "c = Crow()", "indent": 0 },
+        { "code": "print(c.sound())", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5, 6, 7],
+      "shuffle": true
+    },
+    {
+      "id": "super-call",
+      "title": "Using super()",
+      "description": "Arrange the code to call the parent constructor using super().",
+      "codeLines": [
+        { "code": "class Vehicle:", "indent": 0 },
+        { "code": "def __init__(self, brand):", "indent": 1 },
+        { "code": "self.brand = brand", "indent": 2 },
+        { "code": "class Bike(Vehicle):", "indent": 0 },
+        { "code": "def __init__(self, brand, gears):", "indent": 1 },
+        { "code": "super().__init__(brand)", "indent": 2 },
+        { "code": "self.gears = gears", "indent": 2 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5, 6],
+      "shuffle": true
+    },
+    {
+      "id": "property-decorator",
+      "title": "Property Getter",
+      "description": "Arrange the code to create a property with @property decorator.",
+      "codeLines": [
+        { "code": "class Temperature:", "indent": 0 },
+        { "code": "def __init__(self, celsius):", "indent": 1 },
+        { "code": "self._celsius = celsius", "indent": 2 },
+        { "code": "@property", "indent": 1 },
+        { "code": "def fahrenheit(self):", "indent": 1 },
+        { "code": "return self._celsius * 9/5 + 32", "indent": 2 },
+        { "code": "t = Temperature(0)", "indent": 0 },
+        { "code": "print(t.fahrenheit)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5, 6, 7],
+      "shuffle": true
+    }
+  ]
+}

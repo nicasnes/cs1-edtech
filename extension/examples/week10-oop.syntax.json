@@ -1,0 +1,89 @@
+{
+  "id": "week10-oop-syntax",
+  "title": "Week 10: OOP Fundamentals Syntax",
+  "exercises": [
+    {
+      "id": "init-method",
+      "title": "Constructor Method",
+      "description": "Complete the constructor method name.",
+      "code": "class Dog:\n    def _____(self, name):\n        self.name = name",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 22,
+          "length": 5,
+          "answer": "__init__",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["The constructor method is __init__ with double underscores"]
+    },
+    {
+      "id": "self-reference",
+      "title": "Instance Variable with Self",
+      "description": "Fix the code to properly assign the instance variable.",
+      "code": "class Cat:\n    def __init__(self, color):\n        color = color",
+      "errors": [
+        {
+          "line": 3,
+          "column": 9,
+          "message": "Missing 'self.' to make it an instance variable",
+          "fix": "        self.color = color"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Instance variables need self. prefix"]
+    },
+    {
+      "id": "method-self-param",
+      "title": "Method Self Parameter",
+      "description": "Complete the method definition to include self parameter.",
+      "code": "class Book:\n    def __init__(self, title):\n        self.title = title\n    \n    def get_title(_____):\n        return self.title",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 88,
+          "length": 5,
+          "answer": "self",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["All instance methods must have self as the first parameter"]
+    },
+    {
+      "id": "create-object",
+      "title": "Creating an Object",
+      "description": "Fix the code to properly create an instance of the Car class.",
+      "code": "class Car:\n    def __init__(self, brand):\n        self.brand = brand\n\nmy_car = car('Toyota')",
+      "errors": [
+        {
+          "line": 5,
+          "column": 10,
+          "message": "Class names start with uppercase",
+          "fix": "my_car = Car('Toyota')"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Class names should be capitalized"]
+    },
+    {
+      "id": "dot-notation",
+      "title": "Accessing Instance Variables",
+      "description": "Complete the code to access the instance variable.",
+      "code": "class Student:\n    def __init__(self, name):\n        self.name = name\n\ns = Student('Alice')\nprint(s_____ name)",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 89,
+          "length": 5,
+          "answer": ".",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use dot notation to access attributes"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "week5-syntax",
+  "title": "Week 5: Flow Control",
+  "exercises": [
+    {
+      "id": "if-keyword",
+      "title": "If Statement",
+      "description": "Fill in the blank to start a conditional statement.",
+      "type": "fill-blank",
+      "code": "x = 10\n_____ x > 5:\n    print(\"x is greater than 5\")",
+      "blanks": [
+        { "id": 0, "position": 7, "length": 5, "answer": "if", "placeholder": "_____" }
+      ],
+      "hints": ["This keyword starts a conditional statement"]
+    },
+    {
+      "id": "elif-keyword",
+      "title": "Else If",
+      "description": "Fill in the blank to add an else-if condition.",
+      "type": "fill-blank",
+      "code": "score = 75\nif score >= 90:\n    print(\"A\")\n_____ score >= 80:\n    print(\"B\")",
+      "blanks": [
+        { "id": 0, "position": 42, "length": 5, "answer": "elif", "placeholder": "_____" }
+      ],
+      "hints": ["This keyword combines 'else' and 'if'"]
+    },
+    {
+      "id": "for-loop",
+      "title": "For Loop",
+      "description": "Fill in the blanks to create a loop that prints 0 through 4.",
+      "type": "fill-blank",
+      "code": "_____ i in _____(5):\n    print(i)",
+      "blanks": [
+        { "id": 0, "position": 0, "length": 5, "answer": "for", "placeholder": "_____" },
+        { "id": 1, "position": 11, "length": 5, "answer": "range", "placeholder": "_____" }
+      ],
+      "hints": ["The first blank starts a loop", "The second generates a sequence"]
+    },
+    {
+      "id": "while-keyword",
+      "title": "While Loop",
+      "description": "Fill in the blank to create a while loop.",
+      "type": "fill-blank",
+      "code": "count = 0\n_____ count < 3:\n    print(count)\n    count = count + 1",
+      "blanks": [
+        { "id": 0, "position": 10, "length": 5, "answer": "while", "placeholder": "_____" }
+      ],
+      "hints": ["This loop continues while a condition is true"]
+    },
+    {
+      "id": "comparison",
+      "title": "Comparison Operator",
+      "description": "Fill in the blank to check if two values are equal.",
+      "type": "fill-blank",
+      "code": "x = 5\ny = 5\nif x _____ y:\n    print(\"equal\")",
+      "blanks": [
+        { "id": 0, "position": 18, "length": 5, "answer": "==", "placeholder": "_____" }
+      ],
+      "hints": ["Use two equals signs to compare"]
+    }
+  ]
+}

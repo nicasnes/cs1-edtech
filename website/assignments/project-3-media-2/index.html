@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 3: Image Manipulation - CS1</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="../../index.html">Home</a>
+    <a href="../index.html">Assignments</a>
+    <a href="../../docs/index.html">SDK Docs</a>
+    <a href="../../instructor-guide.html">Instructor Guide</a>
+  </nav>
+
+  <h1>Project 3: Advanced Image Manipulation</h1>
+
+  <p class="meta"><strong>Assigned:</strong> Week 8 | <strong>Due:</strong> Week 11 | <strong>Points:</strong> 100</p>
+
+  <h2>Overview</h2>
+  <p>
+    In this project, you will write Python functions that transform images by manipulating individual pixels.
+    You will implement several image processing functions using nested loops and the cs1 library, building
+    toward higher-order functions that let you apply transformations more elegantly.
+  </p>
+
+  <h2>Digital Representation of Images</h2>
+  <p>
+    Any image you see on your computer screen consists of tiny square dots known as pixels. On many screens,
+    individual pixels are too small to see with the naked eye, but if you look very closely, you may be able
+    to discern the pattern in which pixels are arranged.
+  </p>
+  <p>
+    Pixels are arranged in a grid and each pixel has x and y coordinates that identify its position. All
+    coordinates are non-negative integers and the top-left corner has the coordinates (0, 0). The x-coordinate
+    increases as you move right and the y-coordinate increases as you move down.
+  </p>
+  <pre>
+        x ->
+      0   1   2   3
+    +---+---+---+---+
+  0 |   |   |   |   |
+y   +---+---+---+---+
+v 1 |   | P |   |   |   P is at position (1, 1)
+    +---+---+---+---+
+  2 |   |   |   |   |
+    +---+---+---+---+</pre>
+  <p>
+    Line number 0 consists of pixels (0, 0), (1, 0), (2, 0), (3, 0). Line number 1 consists of pixels
+    (0, 1), (1, 1), (2, 1), (3, 1), and so on.
+  </p>
+
+  <h3>Color Representation</h3>
+  <p>
+    Every pixel has a color represented using three primary colors: red, green, and blue. To set the color
+    of a pixel, you specify how much of each primary color to use. Each color channel has an integer
+    intensity between 0 and 255 (inclusive).
+  </p>
+  <table>
+    <tr><th>Color</th><th>Red</th><th>Green</th><th>Blue</th></tr>
+    <tr><td>Black</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td style="color: #fff; background-color: #000;">White</td><td>255</td><td>255</td><td>255</td></tr>
+    <tr><td style="color: #ff0000;">Pure Red</td><td>255</td><td>0</td><td>0</td></tr>
+    <tr><td style="color: #00aa00;">Pure Green</td><td>0</td><td>255</td><td>0</td></tr>
+    <tr><td style="color: #0000ff;">Pure Blue</td><td>0</td><td>0</td><td>255</td></tr>
+    <tr><td style="color: #cccc00;">Yellow</td><td>255</td><td>255</td><td>0</td></tr>
+    <tr><td style="color: #00cccc;">Cyan</td><td>0</td><td>255</td><td>255</td></tr>
+    <tr><td style="color: #cc00cc;">Magenta</td><td>255</td><td>0</td><td>255</td></tr>
+    <tr><td style="color: #808080;">Gray</td><td>128</td><td>128</td><td>128</td></tr>
+  </table>
+
+  <h2>Learning Objectives</h2>
+  <p>
+    Media computation arises consistently in the literature as a practice which improves
+    student engagement, self-efficacy, and major retention (Porter & Simon, 2013; Salguero et al., 2020).
+    Rich et al. (2004) designed an extremely high-retention course targeted at women in computer science
+    by focusing on media computation. Other literature suggests that creativity in CS1 can increase both
+    self-efficacy and student motivation (Sharmin, 2022; Santana & Bittencourt, 2018).
+  </p>
+  <p>
+    This project scaffolds toward abstraction, building complexity incrementally by reusing
+    functions you write in earlier parts. Research suggests that reducing cognitive load can
+    improve student motivation, particularly self-efficacy (Feldon et al., 2019). Using worked
+    examples combined with completion problems in CS1 led to a higher success rate and greater
+    student persistence (Akhuseyinoglu et al., 2024). Yadav et al. (2021) found that self-efficacy
+    was the only significant predictor of performance in a CS1 course.
+  </p>
+
+  <ul>
+    <li>Use nested for loops to iterate over 2D pixel data</li>
+    <li>Read and modify pixel color values using the cs1 library</li>
+    <li>Apply mathematical transformations to color channels</li>
+    <li>Write functions that transform images without modifying the original</li>
+    <li>Pass functions as arguments to abstract common patterns</li>
+  </ul>
+
+  <h2>Getting Started</h2>
+  <ol>
+    <li>Install the CS1 Assistant extension in VS Code (if not already installed)</li>
+    <li>Create a new Python file for your project (your_email_project_3.py)</li>
+    <li>Import the cs1 library at the top of your file:
+      <pre><code>from cs1 import Image, SampleImage</code></pre>
+    </li>
+    <li>Open the CS1 Assistant Panel to view your image output
+      <ul>
+        <li>Navigate to View -> Command Palette</li>
+        <li>Type "CS1 Assistant: Focus On CS1 Assistant View"</li>
+        <li>Press Enter or click the option</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>The Image Class</h2>
+  <p>The cs1 library provides an Image class for loading and manipulating images:</p>
+  <pre><code># Load a sample image from the gallery
+img = Image.sample(SampleImage.BEACH)
+img = Image.sample(SampleImage.CAT)
+img = Image.sample(SampleImage.CITY)
+
+# Access image dimensions
+print(img.width)   # Width in pixels
+print(img.height)  # Height in pixels
+
+# Get a pixel at position (x, y)
+pixel = img.get_pixel(x, y)
+
+# Read color values from a pixel
+r = pixel.get_red()    # 0-255
+g = pixel.get_green()  # 0-255
+b = pixel.get_blue()   # 0-255
+
+# Set color values on a pixel
+pixel.set_red(new_value)
+pixel.set_green(new_value)
+pixel.set_blue(new_value)
+
+# Create a copy of an image
+new_img = img.copy()
+
+# Display the image in VS Code
+img.show()</code></pre>
+  <p>
+    You should use <code>img.copy()</code> when you want to preserve the original image while creating
+    a modified version.
+  </p>
+
+  <h2>Testing</h2>
+  <p>
+    Testing your code is essential. The autograder will not show complete results until after the deadline,
+    so you should test your functions thoroughly before submitting. Test with different sample images and
+    verify the output visually using <code>img.show()</code>.
+  </p>
+
+  <h2>Functions as Arguments</h2>
+  <p>
+    In Python, functions are values just like numbers or strings. This means you can pass a function
+    as an argument to another function. For example:
+  </p>
+  <pre><code>def apply_twice(func, x):
+    return func(func(x))
+
+def add_one(n):
+    return n + 1
+
+result = apply_twice(add_one, 5)  # Returns 7
+# add_one(5) = 6, then add_one(6) = 7</code></pre>
+  <p>
+    Notice that we write <code>add_one</code> without parentheses when passing it as an argument.
+    Writing <code>add_one</code> refers to the function itself, while <code>add_one(5)</code> calls
+    the function and returns its result. This project uses this technique to create reusable
+    image transformation functions.
+  </p>
+
+  <h2>Programming Tasks</h2>
+  <p>
+    All functions should be written in your submission file. Each function should return a new image
+    rather than modifying the input image directly.
+  </p>
+
+  <h3 style="color: #dc3545;">Required: Use Nested Loops</h3>
+  <p>
+    In Project 2, you used the simple <code>for pixel in img:</code> iterator to process pixels.
+    In this project, you must use nested loops to iterate over pixel coordinates instead:
+  </p>
+  <pre><code>for y in range(img.height):
+    for x in range(img.width):
+        pixel = img.get_pixel(x, y)
+        # ... process pixel ...</code></pre>
+  <p>
+    This approach gives you access to each pixel's (x, y) position, which is essential for
+    <code>apply_to_row</code> and other position-dependent transformations in this project.
+    Solutions using <code>for pixel in img:</code> will not receive full credit.
+  </p>
+
+  <h3>Part 1: remove_red (15 points)</h3>
+  <p>Write a function called <code>remove_red</code>:</p>
+  <pre><code>def remove_red(img):
+    # TODO
+    pass</code></pre>
+  <p>
+    <code>remove_red</code> takes an image as an argument and returns a new image where each pixel has
+    the red color channel set to 0. If a pixel has color (r, g, b) in the input image, its color in
+    the output must be (0, g, b).
+  </p>
+
+  <h3>Part 2: swap_red_blue (15 points)</h3>
+  <p>Write a function called <code>swap_red_blue</code>:</p>
+  <pre><code>def swap_red_blue(img):
+    # TODO
+    pass</code></pre>
+  <p>
+    <code>swap_red_blue</code> takes an image as an argument and returns a new image where the red and
+    blue channels of each pixel are swapped. If a pixel has color (r, g, b) in the input image, its
+    color in the output must be (b, g, r).
+  </p>
+
+  <h3>Moving Forward</h3>
+  <p>
+    If you have solved these two tasks, you might notice that the structure of the two functions is
+    very similar. The only difference is in the actual transformation applied to each pixel. We can
+    avoid this duplication by defining functions that apply the same transformation to groups of pixels.
+  </p>
+
+  <h3>Part 3: apply_to_row (20 points)</h3>
+  <p>Write a function called <code>apply_to_row</code>:</p>
+  <pre><code>def apply_to_row(img, row_num, transform_func):
+    # TODO
+    pass</code></pre>
+  <p>
+    This function should modify the given image in place, applying <code>transform_func</code> to each
+    pixel in the specified horizontal row. The <code>transform_func</code> parameter is a function that
+    takes (r, g, b) as arguments and returns a new (r, g, b) tuple.
+  </p>
+  <p>
+    If <code>row_num</code> is not a valid row number (less than 0 or greater than or equal to the image
+    height), the image should not be modified.
+  </p>
+  <p>Example usage:</p>
+  <pre><code># A transform function that removes red
+def zero_red(r, g, b):
+    return (0, g, b)
+
+# Apply to row 5 of the image
+apply_to_row(img, 5, zero_red)</code></pre>
+
+  <h3>Part 4: image_map (20 points)</h3>
+  <p>Write a function called <code>image_map</code>:</p>
+  <pre><code>def image_map(img, transform_func):
+    # TODO
+    pass</code></pre>
+  <p>
+    The result must be a new image with the same dimensions as <code>img</code>. The color of each pixel
+    in the new image should be the result of applying <code>transform_func</code> to the corresponding
+    pixel of <code>img</code>. You must use <code>apply_to_row</code> in your implementation.
+  </p>
+
+  <h3>Part 5: Implement Using image_map (30 points)</h3>
+  <p>Write three functions that use <code>image_map</code>:</p>
+
+  <h4>map_remove_red (10 points)</h4>
+  <pre><code>def map_remove_red(img):
+    # TODO: Use image_map
+    pass</code></pre>
+  <p>
+    This function must behave exactly like <code>remove_red</code> but must be implemented using
+    <code>image_map</code>.
+  </p>
+
+  <h4>map_swap_red_blue (10 points)</h4>
+  <pre><code>def map_swap_red_blue(img):
+    # TODO: Use image_map
+    pass</code></pre>
+  <p>
+    This function must behave exactly like <code>swap_red_blue</code> but must be implemented using
+    <code>image_map</code>.
+  </p>
+
+  <h4>map_grayscale (10 points)</h4>
+  <pre><code>def map_grayscale(img):
+    # TODO: Use image_map
+    pass</code></pre>
+  <p>
+    This function returns a new image where each pixel is converted to grayscale. For each pixel,
+    calculate the average of the red, green, and blue values (using integer division), then set all
+    three channels to that average. Implement this using <code>image_map</code>.
+  </p>
+
+  <h2>Example Usage</h2>
+  <pre><code>from cs1 import Image, SampleImage
+
+# Load a sample image
+img = Image.sample(SampleImage.BEACH)
+img.show()  # Show original
+
+# Test remove_red
+no_red = remove_red(img)
+no_red.show()
+
+# Test image_map with a custom transform
+def brighten(r, g, b):
+    return (min(r + 50, 255), min(g + 50, 255), min(b + 50, 255))
+
+bright = image_map(img, brighten)
+bright.show()</code></pre>
+
+  <h2>Tips for Success</h2>
+  <ul>
+    <li>Use <code>img.copy()</code> when you need to preserve the original image</li>
+    <li>Test each function individually before moving to the next</li>
+    <li>Remember that pixel values must be integers between 0 and 255</li>
+    <li>When implementing <code>image_map</code>, you must use <code>apply_to_row</code></li>
+    <li>The <code>map_*</code> functions should be short since they use <code>image_map</code></li>
+  </ul>
+
+  <h2>Submission</h2>
+  <p>
+    Submit your Python file (.py) to Gradescope. Your file must contain all required functions:
+    <code>remove_red</code>, <code>swap_red_blue</code>, <code>apply_to_row</code>, <code>image_map</code>,
+    <code>map_remove_red</code>, <code>map_swap_red_blue</code>, and <code>map_grayscale</code>.
+    The autograder will test your functions with various input images.
+  </p>
+
+  <h2>Grading</h2>
+  <table>
+    <tr><th>Component</th><th>Points</th></tr>
+    <tr><td>Part 1: remove_red</td><td>15</td></tr>
+    <tr><td>Part 2: swap_red_blue</td><td>15</td></tr>
+    <tr><td>Part 3: apply_to_row</td><td>20</td></tr>
+    <tr><td>Part 4: image_map</td><td>20</td></tr>
+    <tr><td>Part 5: map_remove_red</td><td>10</td></tr>
+    <tr><td>Part 5: map_swap_red_blue</td><td>10</td></tr>
+    <tr><td>Part 5: map_grayscale</td><td>10</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "id": "week6-functions-syntax",
+  "title": "Week 6: Functions & Abstraction Syntax",
+  "exercises": [
+    {
+      "id": "def-keyword",
+      "title": "Define a Function",
+      "description": "Complete the code to define a function called greet.",
+      "code": "_____ greet():\n    print('Hello!')",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 0,
+          "length": 5,
+          "answer": "def",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Functions are defined using the 'def' keyword"]
+    },
+    {
+      "id": "return-statement",
+      "title": "Return a Value",
+      "description": "Complete the function to return the sum of a and b.",
+      "code": "def add(a, b):\n    _____ a + b",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 19,
+          "length": 5,
+          "answer": "return",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use 'return' to send a value back from a function"]
+    },
+    {
+      "id": "fix-function-colon",
+      "title": "Fix Function Definition",
+      "description": "This function definition is missing something.",
+      "code": "def say_hello()\n    print('Hello')",
+      "errors": [
+        {
+          "line": 1,
+          "column": 15,
+          "message": "Function definition must end with a colon",
+          "fix": "def say_hello():\n    print('Hello')"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Function definitions end with a colon like if statements"]
+    },
+    {
+      "id": "function-parameter",
+      "title": "Function Parameter",
+      "description": "Add a parameter so the function can greet by name.",
+      "code": "def greet(_____):\n    print('Hello, ' + name)",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 10,
+          "length": 5,
+          "answer": "name",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["The parameter name should match what's used inside the function"]
+    },
+    {
+      "id": "fix-function-call",
+      "title": "Fix Function Call",
+      "description": "The function is being called incorrectly.",
+      "code": "def double(x):\n    return x * 2\n\nresult = double",
+      "errors": [
+        {
+          "line": 4,
+          "column": 10,
+          "message": "Function call needs parentheses with an argument",
+          "fix": "def double(x):\n    return x * 2\n\nresult = double(5)"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["To call a function, use parentheses with arguments"]
+    }
+  ]
+}

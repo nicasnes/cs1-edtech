@@ -1,0 +1,80 @@
+{
+  "id": "week9-parsons",
+  "title": "Week 9: Image Manipulation",
+  "problems": [
+    {
+      "id": "load-image",
+      "title": "Load and Display Image",
+      "description": "Arrange the code to load and display a sample image.",
+      "codeLines": [
+        { "code": "from cs1 import Image, SampleImage", "indent": 0 },
+        { "code": "img = Image.sample(SampleImage.BEACH)", "indent": 0 },
+        { "code": "img.show()", "indent": 0 },
+        { "code": "img.display()", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "get-pixel-color",
+      "title": "Get Pixel Color",
+      "description": "Arrange the code to get and print the red value at (10, 20).",
+      "codeLines": [
+        { "code": "from cs1 import Image, SampleImage", "indent": 0 },
+        { "code": "img = Image.sample(SampleImage.CAT)", "indent": 0 },
+        { "code": "pixel = img.get_pixel(10, 20)", "indent": 0 },
+        { "code": "red = pixel.get_red()", "indent": 0 },
+        { "code": "print(red)", "indent": 0 },
+        { "code": "pixel = img.pixel(10, 20)", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "loop-rows",
+      "title": "Loop Through Rows",
+      "description": "Arrange the code to iterate through all rows.",
+      "codeLines": [
+        { "code": "from cs1 import Image, SampleImage", "indent": 0 },
+        { "code": "img = Image.sample(SampleImage.BEACH)", "indent": 0 },
+        { "code": "for y in range(img.height):", "indent": 0 },
+        { "code": "print(f\"Row {y}\")", "indent": 1 },
+        { "code": "for y in range(img.width):", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "nested-loop",
+      "title": "Nested Loop for Pixels",
+      "description": "Arrange the code to iterate through every pixel.",
+      "codeLines": [
+        { "code": "from cs1 import Image, SampleImage", "indent": 0 },
+        { "code": "img = Image.sample(SampleImage.CAT)", "indent": 0 },
+        { "code": "for y in range(img.height):", "indent": 0 },
+        { "code": "for x in range(img.width):", "indent": 1 },
+        { "code": "pixel = img.get_pixel(x, y)", "indent": 2 },
+        { "code": "print(pixel.get_red())", "indent": 2 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "remove-red",
+      "title": "Remove Red Channel",
+      "description": "Arrange the code to remove red from an image.",
+      "codeLines": [
+        { "code": "from cs1 import Image, SampleImage", "indent": 0 },
+        { "code": "img = Image.sample(SampleImage.BEACH)", "indent": 0 },
+        { "code": "for y in range(img.height):", "indent": 0 },
+        { "code": "for x in range(img.width):", "indent": 1 },
+        { "code": "pixel = img.get_pixel(x, y)", "indent": 2 },
+        { "code": "pixel.set_red(0)", "indent": 2 },
+        { "code": "img.show()", "indent": 0 },
+        { "code": "pixel.set_red(255)", "indent": 2, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5, 6],
+      "shuffle": true
+    }
+  ]
+}

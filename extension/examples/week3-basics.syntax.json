@@ -1,0 +1,89 @@
+{
+  "id": "week3-basics-syntax",
+  "title": "Week 3: Python Basics Syntax",
+  "exercises": [
+    {
+      "id": "print-hello",
+      "title": "Hello World",
+      "description": "Complete the code to print 'Hello, World!' to the screen.",
+      "code": "_____('Hello, World!')",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 0,
+          "length": 5,
+          "answer": "print",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["The function to display output starts with 'p'"]
+    },
+    {
+      "id": "string-quotes",
+      "title": "String Quotes",
+      "description": "Fix the string so it uses proper quotes.",
+      "code": "print(Hello World)",
+      "errors": [
+        {
+          "line": 1,
+          "column": 7,
+          "message": "Strings must be enclosed in quotes",
+          "fix": "print('Hello World')"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Text needs to be surrounded by quotation marks"]
+    },
+    {
+      "id": "arithmetic-operator",
+      "title": "Basic Arithmetic",
+      "description": "Fill in the operator to multiply two numbers.",
+      "code": "result = 5 _____ 3\nprint(result)  # Should print 15",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 11,
+          "length": 5,
+          "answer": "*",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use * for multiplication"]
+    },
+    {
+      "id": "fix-print-parentheses",
+      "title": "Fix Print Statement",
+      "description": "This print statement is missing something.",
+      "code": "print 'Hello'",
+      "errors": [
+        {
+          "line": 1,
+          "column": 6,
+          "message": "print is a function and needs parentheses",
+          "fix": "print('Hello')"
+        }
+      ],
+      "type": "fix-error",
+      "hints": ["Functions need parentheses around their arguments"]
+    },
+    {
+      "id": "integer-division",
+      "title": "Integer Division",
+      "description": "Fill in the operator for integer division (no remainder).",
+      "code": "result = 17 _____ 5\nprint(result)  # Should print 3",
+      "blanks": [
+        {
+          "id": 1,
+          "position": 12,
+          "length": 5,
+          "answer": "//",
+          "placeholder": "_____"
+        }
+      ],
+      "type": "fill-blank",
+      "hints": ["Use // for integer division (floor division)"]
+    }
+  ]
+}

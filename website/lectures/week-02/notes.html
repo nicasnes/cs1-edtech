@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 2: Breaking Down Problems - CS1</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="../../index.html">Home</a>
+    <a href="../../assignments/index.html">Assignments</a>
+    <a href="../../docs/index.html">SDK Docs</a>
+    <a href="../../instructor-guide.html">Instructor Guide</a>
+  </nav>
+
+  <h1>Week 2: Breaking Down Problems</h1>
+  <p>Procedural decomposition in natural language</p>
+
+  <h2>Topics</h2>
+  <ul>
+    <li>Procedural decomposition: dividing tasks into sequential steps</li>
+    <li>Writing instructions precise enough for a computer to follow</li>
+    <li>Thinking computationally about non-computational problems</li>
+    <li>Recognizing patterns and repetition in instructions</li>
+    <li>Introduction to the REPEAT construct in the spatial DSL</li>
+    <li>Nested repetition: loops inside loops</li>
+    <li>Working through grid navigation challenges step by step</li>
+    <li>Introduction to rotation challenges and 3D thinking</li>
+    <li>Common mistakes in spatial programs and how to debug them</li>
+  </ul>
+
+  <h2>Peer Instruction Questions</h2>
+
+  <h3>Question 1: Nested Repetition</h3>
+  <p>What is the total number of MOVE FORWARD commands executed by this code?</p>
+  <pre>REPEAT 3 {
+    REPEAT 2 {
+        MOVE FORWARD
+    }
+}</pre>
+  <ol type="A">
+    <li>2</li>
+    <li>3</li>
+    <li>5</li>
+    <li>6</li>
+  </ol>
+  <p>Answer: D</p>
+
+  <h3>Question 2: Recognizing Repetition</h3>
+  <p>You need to move forward 4 steps, turn left, move forward 4 steps, turn left, move forward 4 steps, turn left, move forward 4 steps. Which pattern does this follow?</p>
+  <ol type="A">
+    <li>No pattern, each step is unique</li>
+    <li>REPEAT 2 times: move forward 4, turn left</li>
+    <li>REPEAT 4 times: move forward 4, turn left</li>
+    <li>REPEAT 4 times: move forward, then turn left 4 times</li>
+  </ol>
+  <p>Answer: C</p>
+
+  <h2>Active Learning Activity</h2>
+
+  <h3>Algorithm Writing Exercise</h3>
+  <p>
+    Students write step-by-step instructions for a partner to draw a simple shape (square, triangle, or house) without showing them the shape. The partner must follow the instructions exactly as written. Swap roles and repeat.
+  </p>
+  <p>
+    <strong>Debrief:</strong> Discuss which instructions worked well and which were ambiguous. Identify opportunities to use repetition (e.g., "repeat 4 times: draw line, turn 90 degrees" for a square). Connect this to the REPEAT construct in Project 1.
+  </p>
+
+  <h2>Assignment</h2>
+  <p><a href="../../assignments/project-1-spatial/index.html">Project 1: Spatial Reasoning</a> assigned.</p>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "id": "week8-parsons",
+  "title": "Week 8: Working with Collections",
+  "problems": [
+    {
+      "id": "sum-list",
+      "title": "Sum a List",
+      "description": "Arrange the code to calculate the sum of a list.",
+      "codeLines": [
+        { "code": "numbers = [1, 2, 3, 4, 5]", "indent": 0 },
+        { "code": "total = 0", "indent": 0 },
+        { "code": "for num in numbers:", "indent": 0 },
+        { "code": "total = total + num", "indent": 1 },
+        { "code": "print(total)", "indent": 0 },
+        { "code": "total = num", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "list-append",
+      "title": "Build a List",
+      "description": "Arrange the code to create a list of squares.",
+      "codeLines": [
+        { "code": "squares = []", "indent": 0 },
+        { "code": "for i in range(1, 6):", "indent": 0 },
+        { "code": "squares.append(i * i)", "indent": 1 },
+        { "code": "print(squares)", "indent": 0 },
+        { "code": "squares.add(i * i)", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "find-minimum",
+      "title": "Find Minimum",
+      "description": "Arrange the code to find the minimum value in a list.",
+      "codeLines": [
+        { "code": "numbers = [5, 2, 8, 1, 9]", "indent": 0 },
+        { "code": "min_val = numbers[0]", "indent": 0 },
+        { "code": "for num in numbers:", "indent": 0 },
+        { "code": "if num < min_val:", "indent": 1 },
+        { "code": "min_val = num", "indent": 2 },
+        { "code": "print(min_val)", "indent": 0 },
+        { "code": "if num > min_val:", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "count-items",
+      "title": "Count Items",
+      "description": "Arrange the code to count items greater than 5.",
+      "codeLines": [
+        { "code": "numbers = [3, 7, 2, 9, 4, 8]", "indent": 0 },
+        { "code": "count = 0", "indent": 0 },
+        { "code": "for num in numbers:", "indent": 0 },
+        { "code": "if num > 5:", "indent": 1 },
+        { "code": "count = count + 1", "indent": 2 },
+        { "code": "print(count)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "list-index-access",
+      "title": "Access List Elements",
+      "description": "Arrange the code to print the first and last elements.",
+      "codeLines": [
+        { "code": "colors = [\"red\", \"green\", \"blue\"]", "indent": 0 },
+        { "code": "first = colors[0]", "indent": 0 },
+        { "code": "last = colors[-1]", "indent": 0 },
+        { "code": "print(first, last)", "indent": 0 },
+        { "code": "first = colors[1]", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    }
+  ]
+}

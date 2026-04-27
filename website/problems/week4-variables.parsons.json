@@ -1,0 +1,77 @@
+{
+  "id": "week4-variables",
+  "title": "Week 4: Variables & Expressions",
+  "problems": [
+    {
+      "id": "swap-variables",
+      "title": "Swap Two Variables",
+      "description": "Arrange the code to swap the values of a and b using a temporary variable.",
+      "codeLines": [
+        { "code": "a = 5", "indent": 0 },
+        { "code": "b = 10", "indent": 0 },
+        { "code": "temp = a", "indent": 0 },
+        { "code": "a = b", "indent": 0 },
+        { "code": "b = temp", "indent": 0 },
+        { "code": "b = a", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "calculate-average",
+      "title": "Calculate Average",
+      "description": "Arrange the code to calculate the average of three numbers.",
+      "codeLines": [
+        { "code": "a = 10", "indent": 0 },
+        { "code": "b = 20", "indent": 0 },
+        { "code": "c = 30", "indent": 0 },
+        { "code": "total = a + b + c", "indent": 0 },
+        { "code": "average = total / 3", "indent": 0 },
+        { "code": "print(average)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "user-greeting",
+      "title": "Personalized Greeting",
+      "description": "Arrange the code to get the user's name and print a greeting.",
+      "codeLines": [
+        { "code": "name = input('Enter your name: ')", "indent": 0 },
+        { "code": "greeting = 'Hello, ' + name + '!'", "indent": 0 },
+        { "code": "print(greeting)", "indent": 0 },
+        { "code": "print(name)", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "age-in-days",
+      "title": "Age in Days",
+      "description": "Arrange the code to convert age in years to days.",
+      "codeLines": [
+        { "code": "age_str = input('Enter your age: ')", "indent": 0 },
+        { "code": "age_years = int(age_str)", "indent": 0 },
+        { "code": "age_days = age_years * 365", "indent": 0 },
+        { "code": "print(age_days)", "indent": 0 },
+        { "code": "age_days = age_years + 365", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "expression-order",
+      "title": "Order of Operations",
+      "description": "Arrange the code to calculate (10 + 5) * 2 using parentheses.",
+      "codeLines": [
+        { "code": "a = 10", "indent": 0 },
+        { "code": "b = 5", "indent": 0 },
+        { "code": "result = (a + b) * 2", "indent": 0 },
+        { "code": "print(result)", "indent": 0 },
+        { "code": "result = a + b * 2", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    }
+  ]
+}

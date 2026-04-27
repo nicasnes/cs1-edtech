@@ -1,0 +1,62 @@
+{
+  "id": "week8-syntax",
+  "title": "Week 8: Working with Collections",
+  "exercises": [
+    {
+      "id": "list-brackets",
+      "title": "List Creation",
+      "description": "Fill in the blanks to create a list.",
+      "type": "fill-blank",
+      "code": "numbers = _____1, 2, 3_____",
+      "blanks": [
+        { "id": 0, "position": 10, "length": 5, "answer": "[", "placeholder": "_____" },
+        { "id": 1, "position": 22, "length": 5, "answer": "]", "placeholder": "_____" }
+      ],
+      "hints": ["Lists are enclosed in square brackets"]
+    },
+    {
+      "id": "list-index",
+      "title": "List Indexing",
+      "description": "Fill in the blank to get the first element.",
+      "type": "fill-blank",
+      "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nfirst = fruits[_____]",
+      "blanks": [
+        { "id": 0, "position": 54, "length": 5, "answer": "0", "placeholder": "_____" }
+      ],
+      "hints": ["Python lists are zero-indexed"]
+    },
+    {
+      "id": "list-append",
+      "title": "Append to List",
+      "description": "Fill in the blank to add an item to the list.",
+      "type": "fill-blank",
+      "code": "items = [1, 2, 3]\nitems._____(4)",
+      "blanks": [
+        { "id": 0, "position": 24, "length": 5, "answer": "append", "placeholder": "_____" }
+      ],
+      "hints": ["This method adds an item to the end of a list"]
+    },
+    {
+      "id": "list-length",
+      "title": "List Length",
+      "description": "Fill in the blank to get the number of items in the list.",
+      "type": "fill-blank",
+      "code": "items = [1, 2, 3, 4, 5]\ncount = _____(items)",
+      "blanks": [
+        { "id": 0, "position": 31, "length": 5, "answer": "len", "placeholder": "_____" }
+      ],
+      "hints": ["This function returns the length of a collection"]
+    },
+    {
+      "id": "for-in-list",
+      "title": "Iterate Over List",
+      "description": "Fill in the blank to loop through each item.",
+      "type": "fill-blank",
+      "code": "fruits = [\"apple\", \"banana\"]\nfor fruit _____ fruits:\n    print(fruit)",
+      "blanks": [
+        { "id": 0, "position": 40, "length": 5, "answer": "in", "placeholder": "_____" }
+      ],
+      "hints": ["This keyword is used to iterate over a collection"]
+    }
+  ]
+}

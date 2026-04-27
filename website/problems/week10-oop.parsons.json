@@ -1,0 +1,82 @@
+{
+  "id": "week10-oop",
+  "title": "Week 10: OOP Fundamentals",
+  "problems": [
+    {
+      "id": "simple-class",
+      "title": "Basic Class Definition",
+      "description": "Arrange the code to create a simple Point class.",
+      "codeLines": [
+        { "code": "class Point:", "indent": 0 },
+        { "code": "def __init__(self, x, y):", "indent": 1 },
+        { "code": "self.x = x", "indent": 2 },
+        { "code": "self.y = y", "indent": 2 },
+        { "code": "def init(self, x, y):", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "class-with-method",
+      "title": "Class with Instance Method",
+      "description": "Arrange the code to create a Rectangle class with an area method.",
+      "codeLines": [
+        { "code": "class Rectangle:", "indent": 0 },
+        { "code": "def __init__(self, width, height):", "indent": 1 },
+        { "code": "self.width = width", "indent": 2 },
+        { "code": "self.height = height", "indent": 2 },
+        { "code": "def area(self):", "indent": 1 },
+        { "code": "return self.width * self.height", "indent": 2 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "create-objects",
+      "title": "Creating Multiple Objects",
+      "description": "Arrange the code to create and use two Circle objects.",
+      "codeLines": [
+        { "code": "class Circle:", "indent": 0 },
+        { "code": "def __init__(self, radius):", "indent": 1 },
+        { "code": "self.radius = radius", "indent": 2 },
+        { "code": "c1 = Circle(5)", "indent": 0 },
+        { "code": "c2 = Circle(10)", "indent": 0 },
+        { "code": "print(c1.radius, c2.radius)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "getter-method",
+      "title": "Instance Method as Getter",
+      "description": "Arrange the code to create a Person class with a get_info method.",
+      "codeLines": [
+        { "code": "class Person:", "indent": 0 },
+        { "code": "def __init__(self, name, age):", "indent": 1 },
+        { "code": "self.name = name", "indent": 2 },
+        { "code": "self.age = age", "indent": 2 },
+        { "code": "def get_info(self):", "indent": 1 },
+        { "code": "return f'{self.name} is {self.age} years old'", "indent": 2 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5],
+      "shuffle": true
+    },
+    {
+      "id": "modify-instance",
+      "title": "Modifying Instance Variables",
+      "description": "Arrange the code to create a Counter class and increment its value.",
+      "codeLines": [
+        { "code": "class Counter:", "indent": 0 },
+        { "code": "def __init__(self):", "indent": 1 },
+        { "code": "self.count = 0", "indent": 2 },
+        { "code": "def increment(self):", "indent": 1 },
+        { "code": "self.count += 1", "indent": 2 },
+        { "code": "c = Counter()", "indent": 0 },
+        { "code": "c.increment()", "indent": 0 },
+        { "code": "print(c.count)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5, 6, 7],
+      "shuffle": true
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "name": "cs1-assistant",
+  "displayName": "CS1 Assistant",
+  "description": "VSCode extension for introductory CS course supporting media computation",
+  "version": "0.1.0",
+  "publisher": "cs1-course",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "onCommand:cs1.showMediaViewer"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cs1.showMediaViewer",
+        "title": "CS1: Show Media Viewer"
+      },
+      {
+        "command": "cs1.runCode",
+        "title": "CS1: Run Python File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "cs1.clearDisplay",
+        "title": "CS1: Clear Media Display",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "cs1.packageSubmission",
+        "title": "CS1: Package Assignment for Submission"
+      },
+      {
+        "command": "cs1.openParsons",
+        "title": "CS1: Open Parsons Problem"
+      },
+      {
+        "command": "cs1.openSyntaxExercise",
+        "title": "CS1: Open Syntax Exercise"
+      },
+      {
+        "command": "cs1.openSpatial",
+        "title": "CS1: Open Spatial Challenges"
+      },
+      {
+        "command": "cs1.openDocs",
+        "title": "CS1: Open SDK Documentation"
+      }
+    ],
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "cs1-media-panel",
+          "title": "CS1 Assistant",
+          "icon": "$(mortar-board)"
+        }
+      ]
+    },
+    "views": {
+      "cs1-media-panel": [
+        {
+          "type": "webview",
+          "id": "cs1.panel",
+          "name": "CS1 Assistant"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CS1 Assistant",
+      "properties": {
+        "cs1.studentEmail": {
+          "type": "string",
+          "default": "",
+          "description": "Student email address for submissions (must be .edu)"
+        },
+        "cs1.docsUrl": {
+          "type": "string",
+          "default": "",
+          "description": "URL to the CS1 SDK documentation"
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "cs1.runCode",
+          "when": "resourceLangId == python",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "bun run build",
+    "build": "bun run build:extension && bun run build:webview",
+    "build:extension": "bunx esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "build:webview": "bunx esbuild src/webview/app.tsx --bundle --outfile=dist/webview/app.js --format=esm --platform=browser --loader:.css=css --minify",
+    "watch": "bun run watch:extension & bun run watch:webview",
+    "watch:extension": "bunx esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --watch",
+    "watch:webview": "bunx esbuild src/webview/app.tsx --bundle --outfile=dist/webview/app.js --format=esm --platform=browser --loader:.css=css --watch",
+    "lint": "eslint src --ext ts,tsx",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/vscode": "^1.85.0",
+    "@types/vscode-webview": "^1.57.0",
+    "@types/three": "^0.162.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@vscode/webview-ui-toolkit": "^1.4.0",
+    "jszip": "^3.10.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "three": "^0.162.0"
+  }
+}

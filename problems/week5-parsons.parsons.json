@@ -1,0 +1,76 @@
+{
+  "id": "week5-parsons",
+  "title": "Week 5: Flow Control",
+  "problems": [
+    {
+      "id": "simple-if",
+      "title": "Simple If Statement",
+      "description": "Arrange the code to check if a number is positive.",
+      "codeLines": [
+        { "code": "x = 10", "indent": 0 },
+        { "code": "if x > 0:", "indent": 0 },
+        { "code": "print(\"Positive\")", "indent": 1 },
+        { "code": "if x < 0:", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1, 2],
+      "shuffle": true
+    },
+    {
+      "id": "if-else",
+      "title": "If-Else Statement",
+      "description": "Arrange the code to check if a number is even or odd.",
+      "codeLines": [
+        { "code": "num = 7", "indent": 0 },
+        { "code": "if num % 2 == 0:", "indent": 0 },
+        { "code": "print(\"Even\")", "indent": 1 },
+        { "code": "else:", "indent": 0 },
+        { "code": "print(\"Odd\")", "indent": 1 }
+      ],
+      "solution": [0, 1, 2, 3, 4],
+      "shuffle": true
+    },
+    {
+      "id": "count-to-5",
+      "title": "Count to 5",
+      "description": "Arrange the code to print numbers 1 through 5.",
+      "codeLines": [
+        { "code": "for i in range(1, 6):", "indent": 0 },
+        { "code": "print(i)", "indent": 1 },
+        { "code": "for i in range(5):", "indent": 0, "distractor": true }
+      ],
+      "solution": [0, 1],
+      "shuffle": true
+    },
+    {
+      "id": "while-countdown",
+      "title": "While Loop Countdown",
+      "description": "Arrange the code to count down from 5 to 1.",
+      "codeLines": [
+        { "code": "count = 5", "indent": 0 },
+        { "code": "while count > 0:", "indent": 0 },
+        { "code": "print(count)", "indent": 1 },
+        { "code": "count = count - 1", "indent": 1 },
+        { "code": "count = count + 1", "indent": 1, "distractor": true }
+      ],
+      "solution": [0, 1, 2, 3],
+      "shuffle": true
+    },
+    {
+      "id": "if-elif-else",
+      "title": "Grade Calculator",
+      "description": "Arrange the code to assign letter grades based on a score.",
+      "codeLines": [
+        { "code": "score = 85", "indent": 0 },
+        { "code": "if score >= 90:", "indent": 0 },
+        { "code": "grade = \"A\"", "indent": 1 },
+        { "code": "elif score >= 80:", "indent": 0 },
+        { "code": "grade = \"B\"", "indent": 1 },
+        { "code": "else:", "indent": 0 },
+        { "code": "grade = \"C\"", "indent": 1 },
+        { "code": "print(grade)", "indent": 0 }
+      ],
+      "solution": [0, 1, 2, 3, 4, 5, 6, 7],
+      "shuffle": true
+    }
+  ]
+}
